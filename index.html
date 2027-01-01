@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<title>History Quest — CBSE Class 10</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f4c66a'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%231a1206' stroke-width='5'/%3E%3Cpath d='m40 24-5 11-11 5 5-11 11-5Z' fill='%231a1206'/%3E%3C/svg%3E">
+<meta name="description" content="History Quest: a vibrant CBSE Class 10 history quiz with five chapters, six game modes and a truly shuffled True/False arena.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,500;1,9..144,600;1,9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b14; --ink:#f6f1e7; --ink-soft:#d8d2c6; --muted:#93a1b8; --faint:#63718a;
+  --line:rgba(246,241,231,.10); --line-strong:rgba(246,241,231,.18);
+  --gold:#f4c66a; --gold-deep:#e2a94b; --aqua:#63e6d6; --violet:#b9a2ff; --coral:#ff8b76;
+  --green:#5fe3a4; --red:#ff7088;
+  --display:'Fraunces',Georgia,'Times New Roman',serif; --body:'Manrope','Segoe UI',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1); --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;background:var(--bg);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(900px 620px at 8% -8%,rgba(59,205,190,.18),transparent 62%),radial-gradient(820px 620px at 94% 2%,rgba(244,186,92,.15),transparent 60%),radial-gradient(760px 680px at 52% 112%,rgba(124,101,255,.14),transparent 66%),var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.aurora{position:fixed;inset:-15%;z-index:-2;pointer-events:none;filter:blur(90px);opacity:.5}
+.aurora i{position:absolute;border-radius:50%;display:block}
+.aurora i:nth-child(1){width:44vw;height:44vw;left:-6%;top:-12%;background:radial-gradient(circle,rgba(60,215,198,.35),transparent 65%);animation:drift 26s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:40vw;height:40vw;right:-8%;top:8%;background:radial-gradient(circle,rgba(244,180,80,.28),transparent 65%);animation:drift 32s ease-in-out -8s infinite alternate-reverse}
+.aurora i:nth-child(3){width:38vw;height:38vw;left:32%;bottom:-18%;background:radial-gradient(circle,rgba(140,110,255,.26),transparent 65%);animation:drift 38s ease-in-out -16s infinite alternate}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+::selection{background:rgba(244,198,106,.3);color:#fff}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hidden{display:none!important}
+.shell{width:min(1240px,100% - clamp(32px,6vw,80px));margin-inline:auto}
+
+/* ============ HEADER ============ */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(7,11,20,.72);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0}
+.brand{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-align:left}
+.brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#1a1206;background:linear-gradient(140deg,#fbe0a4,#e3a747);box-shadow:0 8px 24px rgba(244,198,106,.24),inset 0 1px 0 rgba(255,255,255,.55);flex:none;transition:transform .35s var(--ease-spring)}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.05)}
+.brand-text strong{display:block;font-family:var(--display);font-size:1.24rem;font-weight:700;letter-spacing:-.015em;line-height:1.05}
+.brand-text span{display:block;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:3px}
+.header-note{display:inline-flex;align-items:center;gap:9px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.header-note i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(95,227,164,.14)}
+.header-right{display:flex;align-items:center;gap:10px}
+.score-chip{display:flex;align-items:center;gap:8px;padding:8px 15px 8px 12px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid var(--line-strong);font-weight:700;font-size:.86rem;white-space:nowrap}
+.score-chip svg{color:var(--gold);flex:none}
+.score-chip b{font-family:var(--display);font-size:1.2rem;font-weight:800;color:var(--gold);line-height:1}
+.score-chip.bump{animation:bump .45s var(--ease-spring)}
+
+/* ============ HERO ============ */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(44px,6vw,84px) 0 36px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;border:1px solid rgba(244,198,106,.3);background:rgba(244,198,106,.075);color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.hero-eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(244,198,106,.16);animation:pulse 2.2s ease-out infinite}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,7.2vw,6.4rem);line-height:.9;letter-spacing:-.045em;margin:22px 0 24px;text-wrap:balance}
+.hero h1 em{display:block;font-weight:600;font-style:italic;letter-spacing:-.035em;padding:0 .06em .08em 0;background:linear-gradient(100deg,var(--gold) 8%,#ffe8b6 46%,var(--aqua) 105%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{color:var(--ink-soft);font-size:clamp(1rem,1.25vw,1.1rem);line-height:1.7;max-width:50ch;margin:0 0 28px}
+.hero-copy strong{color:var(--ink);font-weight:700}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-stats{display:flex;gap:clamp(20px,3vw,38px);margin-top:34px;padding-top:24px;border-top:1px solid var(--line);max-width:480px}
+.stat strong{display:block;font-family:var(--display);font-size:1.75rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+.stat span{display:block;margin-top:7px;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero-visual{display:grid;place-items:center;min-height:470px;position:relative}
+.dial{position:relative;width:min(100%,480px);aspect-ratio:1;display:grid;place-items:center;isolation:isolate}
+.dial::before{content:"";position:absolute;inset:7.5%;border-radius:50%;z-index:-1;background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.12),transparent 46%),radial-gradient(circle at 50% 55%,rgba(22,36,62,.94),rgba(7,12,22,.92));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 0 80px rgba(0,0,0,.55),0 44px 110px rgba(0,0,0,.5)}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.ring-outer{inset:0;border:1px dashed rgba(244,198,106,.3);animation:spin 90s linear infinite}
+.ring-outer::after{content:"";position:absolute;top:-5px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px 3px rgba(244,198,106,.7)}
+.ring-mid{inset:8%;border:1px solid rgba(255,255,255,.09)}
+.ring-mid::before,.ring-mid::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 14px rgba(99,230,214,.8)}
+.ring-mid::before{top:14%;right:7%}.ring-mid::after{bottom:10%;left:10%;background:var(--violet);box-shadow:0 0 14px rgba(185,162,255,.8)}
+.ring-inner{inset:24%;border:1px dashed rgba(99,230,214,.24);animation:spin 55s linear infinite reverse}
+.ring-ticks{inset:2.2%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(246,241,231,.4) 0deg .4deg,transparent .4deg 6deg);-webkit-mask:radial-gradient(circle,transparent 67%,#000 68%,#000 71%,transparent 72%);mask:radial-gradient(circle,transparent 67%,#000 68%,#000 71%,transparent 72%);animation:spin 140s linear infinite}
+.quick-orb{position:relative;z-index:4;width:46%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(244,198,106,.4);background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.17),transparent 48%),linear-gradient(150deg,rgba(30,46,78,.97),rgba(9,15,28,.98));color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:12px;box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18),0 0 0 10px rgba(244,198,106,.045);transition:transform .4s var(--ease-spring),box-shadow .35s,border-color .35s}
+.quick-orb:hover{transform:scale(1.055);border-color:rgba(244,198,106,.85);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22),0 0 0 12px rgba(244,198,106,.07),0 0 46px rgba(244,198,106,.28)}
+.quick-orb svg{color:var(--gold);width:26px;height:26px;margin-bottom:2px;transition:transform .5s var(--ease-spring)}
+.quick-orb:hover svg{transform:rotate(180deg)}
+.quick-orb .orb-kicker{font-size:.56rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.quick-orb strong{font-family:var(--display);font-size:clamp(1.15rem,2.1vw,1.65rem);font-weight:700;letter-spacing:-.02em;line-height:1.05;text-align:center}
+.quick-orb small{font-size:.65rem;color:var(--muted);font-weight:600}
+.year-chip{position:absolute;z-index:5;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(12,20,36,.86);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);font-family:var(--display);font-weight:700;font-size:.9rem;letter-spacing:.01em;color:var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.4);animation:float 6s ease-in-out infinite;white-space:nowrap}
+.year-chip i{width:6px;height:6px;border-radius:50%;background:var(--c,var(--gold));box-shadow:0 0 10px var(--c,var(--gold))}
+.yr-1{top:7%;left:15%;animation-delay:-1s}
+.yr-2{top:4%;right:13%;animation-delay:-3s}
+.yr-3{top:43%;right:-1%;animation-delay:-5s}
+.yr-4{bottom:5%;right:15%;animation-delay:-2s}
+.yr-5{bottom:2%;left:14%;animation-delay:-4s}
+.yr-6{top:44%;left:-2%;animation-delay:-.5s}
+
+/* ============ TICKER ============ */
+.ticker{position:relative;overflow:hidden;margin:6px 0 clamp(48px,7vw,84px);padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.ticker-track{display:flex;width:max-content;animation:marquee 46s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-group{display:flex;align-items:center;gap:36px;padding-right:36px}
+.ticker-item{display:inline-flex;align-items:center;gap:11px;white-space:nowrap;font-family:var(--display);font-size:1rem;font-weight:600;color:var(--ink-soft)}
+.ticker-item b{color:var(--gold);font-weight:700}
+.ticker-item i{width:5px;height:5px;border-radius:50%;background:var(--aqua);opacity:.75}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:14px;border:1px solid transparent;font:700 .93rem/1 var(--body);cursor:pointer;transition:transform .22s var(--ease),box-shadow .25s,background .25s,border-color .25s,opacity .25s;white-space:nowrap}
+.btn svg{flex:none}
+.btn-primary{background:linear-gradient(135deg,#fbe0a4,#e6ad50);color:#1b1307;box-shadow:0 14px 34px rgba(230,173,80,.22),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(230,173,80,.32),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-primary:active{transform:translateY(0) scale(.985)}
+.btn-ghost{background:rgba(255,255,255,.055);color:var(--ink);border-color:var(--line-strong)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn-quiet{min-height:40px;padding:0 14px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:12px;font:700 .82rem/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:color .2s,border-color .2s,background .2s}
+.btn-quiet:hover{color:var(--ink);border-color:var(--line-strong);background:rgba(255,255,255,.04)}
+
+/* ============ SECTIONS / CHAPTERS ============ */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.kicker::before{content:"";width:26px;height:1px;background:currentColor;opacity:.65}
+.section-head h2{font-family:var(--display);font-size:clamp(2rem,4vw,3.1rem);font-weight:700;letter-spacing:-.035em;line-height:1.04;margin:12px 0 0}
+.section-head p{color:var(--muted);font-size:.94rem;line-height:1.65;max-width:36ch;margin:0 0 4px}
+.chapter-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.chapter-card{--era:var(--gold);--era-rgb:244,198,106;position:relative;grid-column:span 4;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;gap:22px;min-height:252px;padding:26px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.018));color:var(--ink);text-align:left;cursor:pointer;overflow:hidden;font:inherit;transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+[data-era="europe"]{--era:#f4c66a;--era-rgb:244,198,106}
+[data-era="india"]{--era:#ff9d5c;--era-rgb:255,157,92}
+[data-era="global"]{--era:#63e6d6;--era-rgb:99,230,214}
+[data-era="industry"]{--era:#8cb7ff;--era-rgb:140,183,255}
+[data-era="print"]{--era:#b9a2ff;--era-rgb:185,162,255}
+[data-era="all"]{--era:#f8e4b3;--era-rgb:248,228,179}
+.chapter-card:nth-child(1),.chapter-card:nth-child(2){grid-column:span 6;min-height:282px}
+.chapter-card:nth-child(1) h3{font-size:clamp(2rem,3.4vw,2.9rem)}
+.chapter-card::before{content:"";position:absolute;z-index:-1;width:280px;height:280px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(var(--era-rgb),.3),transparent 66%);opacity:.85;transition:transform .55s var(--ease)}
+.chapter-card::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(var(--era-rgb),.16),transparent 65%);opacity:0;transition:opacity .3s}
+.chapter-card:hover{transform:translateY(-5px);border-color:rgba(var(--era-rgb),.48);box-shadow:0 30px 64px -28px rgba(0,0,0,.8),0 0 0 1px rgba(var(--era-rgb),.1)}
+.chapter-card:hover::before{transform:scale(1.25) translate(-12px,12px)}
+.chapter-card:hover::after{opacity:1}
+.chapter-card:active{transform:translateY(-2px) scale(.995)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.chapter-num{font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--era);padding-top:6px}
+.chapter-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:var(--era);background:rgba(var(--era-rgb),.12);border:1px solid rgba(var(--era-rgb),.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);flex:none;transition:transform .4s var(--ease-spring),background .3s}
+.chapter-card:hover .chapter-icon{transform:rotate(-7deg) scale(1.07);background:rgba(var(--era-rgb),.2)}
+.chapter-card h3{font-family:var(--display);font-size:clamp(1.45rem,2.15vw,1.9rem);font-weight:700;line-height:1.1;letter-spacing:-.025em;margin:0 0 9px;text-wrap:balance}
+.chapter-card p{color:var(--muted);font-size:.9rem;line-height:1.58;margin:0;max-width:46ch}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:15px;border-top:1px solid var(--line)}
+.card-meta{font-size:.76rem;font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:7px}
+.card-meta b{color:var(--era);font-weight:800}
+.card-arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--ink);flex:none;transition:background .25s,color .25s,border-color .25s,transform .35s var(--ease-spring)}
+.chapter-card:hover .card-arrow,.mode-card:hover .card-arrow{background:var(--era);border-color:var(--era);color:#0b1020;transform:translate(3px,-3px)}
+.chapter-card.all{grid-column:span 12;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;gap:24px;min-height:0;padding:28px 30px;background:linear-gradient(115deg,rgba(244,198,106,.17),rgba(99,230,214,.07) 46%,rgba(185,162,255,.14));border-color:rgba(244,198,106,.25)}
+.chapter-card.all::before{width:420px;height:420px;right:-80px;top:-190px;background:radial-gradient(circle,rgba(248,228,179,.32),transparent 66%)}
+.all-copy{display:flex;flex-direction:column;gap:12px}
+.all-copy .chapter-num{padding-top:0}
+.all-copy h3{font-size:clamp(1.65rem,2.8vw,2.35rem);margin:0}
+.all-copy p{max-width:58ch}
+.all-side{display:flex;align-items:center;gap:20px}
+.all-orb{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;color:var(--gold);border:1px dashed rgba(248,228,179,.5);background:rgba(248,228,179,.07);animation:spin 40s linear infinite}
+.all-orb svg{animation:spin 40s linear infinite reverse}
+.all-side .card-arrow{width:46px;height:46px}
+
+/* ============ MODES ============ */
+#modes{padding-bottom:clamp(50px,7vw,90px)}
+.arena-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin:clamp(30px,5vw,54px) 0 26px}
+.arena-title{display:flex;align-items:center;gap:18px;min-width:0}
+.arena-icon{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;color:var(--era);background:rgba(var(--era-rgb),.12);border:1px solid rgba(var(--era-rgb),.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);flex:none}
+.arena-title h2{font-family:var(--display);font-size:clamp(1.9rem,4vw,3rem);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:7px 0 0;text-wrap:balance}
+.arena-title p{color:var(--muted);font-size:.9rem;margin:7px 0 0}
+.arena-head-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.arena-progress-note{font-size:.74rem;color:var(--faint);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.mode-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.mode-card{--era:var(--gold);--era-rgb:244,198,106;position:relative;grid-column:span 2;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:228px;padding:24px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.018));color:var(--ink);text-align:left;cursor:pointer;overflow:hidden;transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+.mode-card::after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(var(--era-rgb),.16),transparent 66%);opacity:0;transition:opacity .3s}
+.mode-card:hover{transform:translateY(-5px);border-color:rgba(var(--era-rgb),.5);box-shadow:0 26px 56px -26px rgba(0,0,0,.8)}
+.mode-card:hover::after{opacity:1}
+.mode-card:active{transform:translateY(-2px) scale(.995)}
+.mode-card.featured{grid-column:span 6;min-height:196px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;column-gap:24px;row-gap:10px;background:linear-gradient(115deg,rgba(var(--era-rgb),.2),rgba(255,255,255,.03) 48%,rgba(185,162,255,.13));border-color:rgba(var(--era-rgb),.3);padding:28px 30px}
+.mode-card.featured .m-top{grid-column:1}
+.mode-card.featured h3{grid-column:1;font-size:clamp(1.9rem,3.2vw,2.7rem);margin:0}
+.mode-card.featured p{grid-column:1;margin:0;max-width:52ch}
+.mode-card.featured .m-foot{grid-column:1}
+.mode-card.featured .m-art{grid-column:2;grid-row:1/5;align-self:center;display:grid;place-items:center;position:relative;width:132px;height:132px;border-radius:50%;border:1px dashed rgba(var(--era-rgb),.5);color:var(--era);background:rgba(var(--era-rgb),.06);animation:spin 38s linear infinite}
+.mode-card.featured .m-art svg{width:46px;height:46px;animation:spin 38s linear infinite reverse}
+.m-card.tf-card,.mode-card.tf-card{border-color:rgba(99,230,214,.3);background:linear-gradient(155deg,rgba(99,230,214,.13),rgba(255,255,255,.022))}
+.mode-card.tf-card::before{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;border:1px dashed rgba(99,230,214,.28);z-index:-1;animation:spin 28s linear infinite}
+.mode-card.random-card{border-style:dashed;background:linear-gradient(155deg,rgba(185,162,255,.08),rgba(255,255,255,.018))}
+.m-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mode-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--era);background:rgba(var(--era-rgb),.12);border:1px solid rgba(var(--era-rgb),.25);flex:none;transition:transform .4s var(--ease-spring)}
+.mode-card:hover .mode-icon{transform:rotate(-7deg) scale(1.07)}
+.m-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--era);border:1px solid rgba(var(--era-rgb),.3);background:rgba(var(--era-rgb),.08);white-space:nowrap}
+.m-badge.shuffle{color:var(--aqua);border-color:rgba(99,230,214,.3);background:rgba(99,230,214,.08)}
+.mode-card h3{font-family:var(--display);font-size:clamp(1.35rem,2vw,1.68rem);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:0 0 7px}
+.mode-card p{color:var(--muted);font-size:.86rem;line-height:1.55;margin:0}
+.m-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.m-meta{font-size:.74rem;color:var(--ink-soft);font-weight:700}
+.m-meta b{color:var(--era)}
+.mode-card .card-arrow{width:36px;height:36px}
+.modes-hint{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--muted);font-size:.82rem;margin-top:24px;text-align:center;flex-wrap:wrap}
+.modes-hint svg{color:var(--gold);flex:none}
+.modes-hint b{color:var(--ink-soft);font-weight:700}
+
+/* ============ QUIZ ============ */
+#quiz{padding:clamp(22px,3.5vw,38px) 0 clamp(50px,7vw,90px)}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.quiz-crumb{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.82rem;font-weight:600;min-width:0}
+.quiz-crumb svg{color:var(--era);flex:none}
+.quiz-crumb b{color:var(--ink-soft);font-weight:700}
+.quiz-crumb i{width:3px;height:3px;border-radius:50%;background:var(--faint)}
+.quiz-status{display:flex;align-items:center;gap:14px}
+.q-counter{font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.q-counter b{font-family:var(--display);font-size:1.05rem;color:var(--ink);font-weight:700}
+.progress-track{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:26px;position:relative}
+.progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--era),var(--gold) 55%,var(--aqua));box-shadow:0 0 18px rgba(var(--era-rgb),.5);transition:width .5s var(--ease)}
+.quiz-card{position:relative;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(22,34,58,.88),rgba(10,17,30,.92));box-shadow:0 40px 100px -34px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06);padding:clamp(22px,4vw,42px);overflow:hidden;isolation:isolate}
+.quiz-card::before{content:"";position:absolute;z-index:-1;right:-140px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(var(--era-rgb),.16),transparent 65%);pointer-events:none}
+.quiz-card::after{content:"";position:absolute;z-index:-1;left:-120px;bottom:-180px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(185,162,255,.1),transparent 65%);pointer-events:none}
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.kind-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid rgba(var(--era-rgb),.3);background:rgba(var(--era-rgb),.09);color:var(--era);font-size:.67rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.points-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:.72rem;font-weight:700}
+.points-chip svg{color:var(--gold)}
+.q-text{font-family:var(--display);font-size:clamp(1.55rem,3.2vw,2.35rem);font-weight:600;line-height:1.25;letter-spacing:-.02em;margin:0 0 8px;text-wrap:pretty}
+.q-text{max-width:36ch}
+.q-sub{color:var(--muted);font-size:.9rem;margin:0 0 24px}
+.q-area{margin-top:22px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{position:relative;display:flex;align-items:center;gap:13px;min-height:64px;padding:15px 18px;border-radius:16px;border:1px solid var(--line-strong);background:rgba(255,255,255,.045);color:var(--ink);font:600 .96rem/1.4 var(--body);text-align:left;cursor:pointer;transition:transform .2s var(--ease),border-color .2s,background .2s,box-shadow .25s}
+.choice:hover:not(:disabled){border-color:rgba(var(--era-rgb),.65);background:rgba(var(--era-rgb),.08);transform:translateY(-2px)}
+.choice .opt-key{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);font-size:.7rem;font-weight:800;color:var(--muted);letter-spacing:.04em;transition:background .2s,color .2s,border-color .2s}
+.choice .opt-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.choice .opt-mark{flex:none;display:none;color:var(--green)}
+.choice.selected{border-color:rgba(var(--era-rgb),.9);background:rgba(var(--era-rgb),.13);box-shadow:0 0 0 1px rgba(var(--era-rgb),.3),0 12px 28px -16px rgba(var(--era-rgb),.7)}
+.choice.selected .opt-key{background:var(--era);border-color:var(--era);color:#0b1020}
+.choice.correct{border-color:rgba(95,227,164,.75);background:rgba(95,227,164,.11);box-shadow:0 0 0 1px rgba(95,227,164,.2)}
+.choice.correct .opt-key{background:var(--green);border-color:var(--green);color:#062016}
+.choice.correct .opt-mark{display:block;color:var(--green)}
+.choice.wrong{border-color:rgba(255,112,136,.75);background:rgba(255,112,136,.1);animation:shake .38s var(--ease)}
+.choice.wrong .opt-key{background:var(--red);border-color:var(--red);color:#2a0710}
+.choice.wrong .opt-mark{display:block;color:var(--red)}
+.choice:disabled{cursor:default}
+.answers.tf-grid{grid-template-columns:1fr 1fr;gap:14px}
+.tf-btn{--tf-color:var(--green);--tf-rgb:95,227,164;position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:108px;padding:20px 24px;border-radius:20px;border:1px solid rgba(var(--tf-rgb),.28);background:linear-gradient(150deg,rgba(var(--tf-rgb),.1),rgba(255,255,255,.025));color:var(--ink);cursor:pointer;overflow:hidden;transition:transform .22s var(--ease),border-color .22s,background .22s,box-shadow .25s}
+.tf-btn[data-value="False"]{--tf-color:var(--coral);--tf-rgb:255,139,118}
+.tf-btn::before{content:"";position:absolute;right:-40px;top:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(var(--tf-rgb),.22),transparent 66%);transition:transform .4s var(--ease)}
+.tf-btn:hover:not(:disabled){transform:translateY(-3px);border-color:rgba(var(--tf-rgb),.7);box-shadow:0 18px 40px -22px rgba(var(--tf-rgb),.65)}
+.tf-btn:hover:not(:disabled)::before{transform:scale(1.25)}
+.tf-btn .tf-left{display:flex;align-items:center;gap:15px;position:relative}
+.tf-btn .tf-icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;color:var(--tf-color);background:rgba(var(--tf-rgb),.13);border:1px solid rgba(var(--tf-rgb),.28);flex:none;transition:transform .35s var(--ease-spring),background .2s}
+.tf-btn:hover:not(:disabled) .tf-icon{transform:rotate(-6deg) scale(1.06)}
+.tf-btn .tf-label{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.tf-btn .tf-word{font-family:var(--display);font-size:clamp(1.7rem,3.2vw,2.25rem);font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+.tf-btn .tf-hint{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(var(--tf-rgb),.85)}
+.tf-btn .tf-key{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line-strong);background:rgba(0,0,0,.18);font-size:.7rem;font-weight:800;color:var(--muted);flex:none}
+.tf-btn .tf-mark{position:absolute;right:20px;top:18px;color:var(--tf-color);display:none}
+.tf-btn.selected{border-color:var(--tf-color);background:linear-gradient(150deg,rgba(var(--tf-rgb),.22),rgba(255,255,255,.035));box-shadow:0 0 0 1px rgba(var(--tf-rgb),.35),0 16px 36px -20px rgba(var(--tf-rgb),.8)}
+.tf-btn.selected .tf-icon{background:var(--tf-color);color:#08140f}
+.tf-btn.selected .tf-key{background:var(--tf-color);border-color:var(--tf-color);color:#08140f}
+.tf-btn.correct{border-color:var(--green);background:linear-gradient(150deg,rgba(95,227,164,.24),rgba(255,255,255,.035));box-shadow:0 0 0 1px rgba(95,227,164,.35),0 14px 36px -20px rgba(95,227,164,.6)}
+.tf-btn.correct .tf-mark{display:block;color:var(--green)}
+.tf-btn.wrong{border-color:var(--red);background:linear-gradient(150deg,rgba(255,112,136,.2),rgba(255,255,255,.03));animation:shake .38s var(--ease)}
+.tf-btn.wrong .tf-mark{display:block;color:var(--red)}
+.tf-btn.wrong .tf-icon{border-color:rgba(255,112,136,.5);background:rgba(255,112,136,.15);color:var(--red)}
+.tf-btn.eliminated{opacity:.48}
+.tf-btn:disabled{cursor:default}
+.fields{display:flex;flex-direction:column;gap:10px}
+.field-input,.field-area{width:100%;padding:17px 19px;border-radius:16px;border:1px solid var(--line-strong);background:rgba(7,12,22,.65);color:var(--ink);font:600 1.05rem/1.5 var(--body);outline:none;transition:border-color .2s,box-shadow .2s,background .2s;resize:vertical}
+.field-input{min-height:62px}
+.field-area{min-height:132px}
+.field-input::placeholder,.field-area::placeholder{color:var(--faint);font-weight:500}
+.field-input:focus,.field-area:focus{border-color:rgba(var(--era-rgb),.85);box-shadow:0 0 0 4px rgba(var(--era-rgb),.12);background:rgba(7,12,22,.88)}
+.field-input:disabled,.field-area:disabled{opacity:.85}
+.field-note{display:flex;align-items:center;gap:7px;color:var(--faint);font-size:.76rem;font-weight:600}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match-card{padding:16px;border-radius:16px;border:1px solid var(--line-strong);background:rgba(255,255,255,.035);transition:border-color .2s,background .2s}
+.match-card.correct{border-color:rgba(95,227,164,.55);background:rgba(95,227,164,.08)}
+.match-card.wrong{border-color:rgba(255,112,136,.55);background:rgba(255,112,136,.07)}
+.match-card label{display:flex;align-items:center;gap:8px;color:var(--era);font-size:.82rem;font-weight:800;letter-spacing:.02em;margin-bottom:9px}
+.match-card label span{color:var(--faint);font-weight:700;font-size:.68rem;letter-spacing:.12em}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.match-card select{appearance:none;-webkit-appearance:none;width:100%;padding:12px 36px 12px 13px;border-radius:11px;border:1px solid var(--line);background:rgba(7,12,22,.65);color:var(--ink);font:600 .88rem/1.4 var(--body);cursor:pointer;outline:none;transition:border-color .2s,box-shadow .2s}
+.match-card select:focus{border-color:rgba(var(--era-rgb),.85);box-shadow:0 0 0 3px rgba(var(--era-rgb),.12)}
+.match-card select:disabled{opacity:.9;cursor:default}
+.match-card select option{background:#0e1729;color:var(--ink)}
+.notice{display:none;align-items:center;gap:9px;margin-top:16px;padding:11px 14px;border-radius:12px;background:rgba(244,198,106,.1);border:1px solid rgba(244,198,106,.28);color:#ffe2a6;font-size:.84rem;font-weight:700}
+.notice.show{display:flex;animation:fadeUp .25s var(--ease)}
+.notice svg{flex:none}
+.feedback{display:none;position:relative;margin-top:20px;padding:18px 20px 18px 58px;border-radius:18px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);line-height:1.6;overflow:hidden}
+.feedback.show{display:block;animation:fadeUp .35s var(--ease)}
+.feedback::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green)}
+.feedback .fb-icon{position:absolute;left:18px;top:19px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(95,227,164,.15);color:var(--green)}
+.feedback.good{border-color:rgba(95,227,164,.32);background:linear-gradient(120deg,rgba(95,227,164,.1),rgba(255,255,255,.025))}
+.feedback.bad{border-color:rgba(255,112,136,.3);background:linear-gradient(120deg,rgba(255,112,136,.09),rgba(255,255,255,.022))}
+.feedback.bad::before{background:var(--red)}
+.feedback.bad .fb-icon{background:rgba(255,112,136,.16);color:var(--red)}
+.fb-title{font-family:var(--display);font-size:1.16rem;font-weight:700;letter-spacing:-.01em;margin:0 0 3px;color:var(--ink)}
+.fb-body{color:var(--ink-soft);font-size:.92rem;margin:0}
+.fb-answer{display:block;margin-top:8px;font-size:.82rem;font-weight:700;color:var(--ink)}
+.fb-answer b{color:var(--green);font-weight:800}
+.q-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px}
+.kbd-hint{display:flex;align-items:center;gap:8px;color:var(--faint);font-size:.76rem;font-weight:600;flex-wrap:wrap}
+kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:7px;border:1px solid var(--line-strong);border-bottom-width:2px;background:rgba(255,255,255,.05);color:var(--ink-soft);font:800 .66rem/1 var(--body);letter-spacing:.02em}
+.q-actions .btn{min-width:170px}
+.btn-next{background:linear-gradient(135deg,#72ead9,#49b9cf);color:#06181c;box-shadow:0 14px 34px rgba(73,185,207,.22),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(73,185,207,.3)}
+#check:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ============ RESULT ============ */
+#result{padding:clamp(26px,4vw,48px) 0 clamp(50px,7vw,90px);position:relative}
+.result-card{position:relative;border-radius:30px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(24,38,64,.9),rgba(10,17,30,.94));box-shadow:0 44px 110px -36px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);padding:clamp(24px,5vw,52px);overflow:hidden;isolation:isolate}
+.result-card::before{content:"";position:absolute;z-index:-1;left:50%;top:-260px;width:620px;height:520px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(var(--era-rgb),.22),transparent 65%)}
+.result-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,46px);align-items:center}
+.score-ring{position:relative;width:clamp(150px,20vw,196px);aspect-ratio:1;display:grid;place-items:center}
+.score-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.score-ring .ring-bg{fill:none;stroke:rgba(255,255,255,.09);stroke-width:8}
+.score-ring .ring-fill{fill:none;stroke:url(#scoreGrad);stroke-width:8;stroke-linecap:round;stroke-dasharray:339.292;stroke-dashoffset:339.292;transition:stroke-dashoffset 1.1s var(--ease) .15s;filter:drop-shadow(0 0 8px rgba(244,198,106,.45))}
+.ring-value{position:relative;text-align:center}
+.ring-value strong{display:block;font-family:var(--display);font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+.ring-value span{display:block;margin-top:5px;font-size:.64rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.result-copy .kicker{color:var(--era)}
+.result-copy h2{font-family:var(--display);font-size:clamp(2rem,4.6vw,3.6rem);font-weight:700;letter-spacing:-.035em;line-height:1.02;margin:12px 0 12px;text-wrap:balance}
+.result-copy p{color:var(--ink-soft);font-size:.97rem;line-height:1.65;margin:0;max-width:54ch}
+.result-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.result-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);font-size:.73rem;font-weight:700;color:var(--ink-soft)}
+.result-tag svg{color:var(--era)}
+.result-tag.best{border-color:rgba(244,198,106,.35);background:rgba(244,198,106,.09);color:#ffe1a1}
+.result-tag.best svg{color:var(--gold)}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.r-stat{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.r-stat span{display:block;font-size:.65rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.r-stat strong{font-family:var(--display);font-size:1.55rem;font-weight:700;letter-spacing:-.02em;line-height:1}
+.r-stat strong small{font-family:var(--body);font-size:.74rem;font-weight:700;color:var(--muted);letter-spacing:0}
+.review{margin-top:26px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.028);overflow:hidden}
+.review summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;cursor:pointer;list-style:none;font-weight:700;font-size:.9rem;user-select:none}
+.review summary::-webkit-details-marker{display:none}
+.review summary .rev-left{display:flex;align-items:center;gap:9px}
+.review summary svg{color:var(--gold);flex:none}
+.review summary .chev{color:var(--muted);transition:transform .3s var(--ease)}
+.review[open] summary .chev{transform:rotate(180deg)}
+.review-list{display:flex;flex-direction:column;gap:10px;padding:0 18px 18px}
+.review-item{padding:14px 15px;border-radius:13px;border:1px solid var(--line);background:rgba(7,12,22,.45)}
+.review-item .ri-q{font-weight:700;font-size:.9rem;line-height:1.45;margin:0 0 7px}
+.review-item .ri-a{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.79rem;color:var(--muted);margin-bottom:6px}
+.review-item .ri-a b{color:var(--red);font-weight:700}
+.review-item .ri-a em{font-style:normal;color:var(--green);font-weight:700}
+.review-item .ri-e{font-size:.83rem;color:var(--ink-soft);line-height:1.55;margin:0}
+.result-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+.result-foot{margin-top:18px;font-size:.8rem;color:var(--faint);display:flex;align-items:center;gap:8px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+.site-footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--faint);font-size:.78rem}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.footer-inner b{color:var(--muted);font-weight:700}
+.footer-inner span{display:inline-flex;align-items:center;gap:7px}
+
+/* ============ HEADER: NAV / PROFILE ============ */
+.header-nav{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:11px;border:1px solid transparent;background:transparent;color:var(--muted);font:700 .8rem/1 var(--body);cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.nav-btn:hover{color:var(--ink);background:rgba(255,255,255,.055);border-color:var(--line)}
+.nav-btn svg{color:var(--gold)}
+.profile-btn{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:4px 12px 4px 5px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:700 .8rem/1 var(--body);cursor:pointer;transition:border-color .2s,background .2s;max-width:170px}
+.profile-btn:hover{border-color:rgba(244,198,106,.45);background:rgba(244,198,106,.07)}
+.avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(140deg,#f8d58a,#de9d3f);color:#211607;font:800 .76rem/1 var(--body);letter-spacing:.02em;text-transform:uppercase}
+.profile-btn .p-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-btn svg{color:var(--faint);flex:none}
+body[data-screen="quiz"] .profile-btn{display:none}
+
+/* ============ LEADERBOARD ============ */
+.leaderboard-sec{padding:0 0 clamp(48px,7vw,86px);scroll-margin-top:86px}
+.lb-shell{position:relative;border-radius:28px;border:1px solid var(--line);background:linear-gradient(155deg,rgba(24,38,64,.82),rgba(10,17,30,.9));box-shadow:0 40px 100px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06);padding:clamp(22px,3.5vw,36px);overflow:hidden;isolation:isolate}
+.lb-shell::before{content:"";position:absolute;z-index:-1;left:-120px;top:-160px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(244,198,106,.15),transparent 65%)}
+.lb-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.lb-head h3{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:8px 0 0}
+.lb-head p{color:var(--muted);font-size:.86rem;margin:6px 0 0}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;margin-bottom:12px}
+.podium-card{position:relative;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.035);padding:18px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.podium-card.first{order:2;padding-top:26px;background:linear-gradient(165deg,rgba(244,198,106,.18),rgba(255,255,255,.025));border-color:rgba(244,198,106,.4);box-shadow:0 20px 44px -24px rgba(244,198,106,.35)}
+.podium-card.second{order:1;background:linear-gradient(165deg,rgba(203,216,235,.09),rgba(255,255,255,.02))}
+.podium-card.third{order:3;background:linear-gradient(165deg,rgba(255,157,92,.1),rgba(255,255,255,.02))}
+.podium-card.me{box-shadow:0 0 0 1px rgba(99,230,214,.55),0 18px 40px -24px rgba(99,230,214,.35)}
+.podium-rank{font-family:var(--display);font-size:1.05rem;font-weight:800;color:var(--gold);line-height:1}
+.podium-card.second .podium-rank{color:#cfd8e8}
+.podium-card.third .podium-rank{color:#ffb07a}
+.podium-card .avatar{width:48px;height:48px;font-size:1.05rem;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.podium-card.first .avatar{width:58px;height:58px;font-size:1.25rem}
+.podium-name{font-weight:800;font-size:.92rem;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+.podium-title{font-size:.63rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.podium-pts{font-family:var(--display);font-size:1.4rem;font-weight:700;color:var(--gold);line-height:1}
+.podium-pts small{font-family:var(--body);font-size:.64rem;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-left:3px}
+.lb-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.lb-row{display:grid;grid-template-columns:44px minmax(0,1.5fr) repeat(3,minmax(0,.7fr));gap:12px;align-items:center;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.028);transition:background .2s,border-color .2s}
+.lb-row.me{border-color:rgba(99,230,214,.4);background:linear-gradient(100deg,rgba(99,230,214,.1),rgba(255,255,255,.025))}
+.lb-row .lb-rank{font-family:var(--display);font-size:1.05rem;font-weight:800;color:var(--muted)}
+.lb-row .lb-who{display:flex;align-items:center;gap:10px;min-width:0}
+.lb-row .lb-who .avatar{width:32px;height:32px;font-size:.72rem}
+.lb-row .lb-who strong{display:block;font-size:.88rem;font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-row .lb-who small{display:block;font-size:.63rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.lb-cell{text-align:right}
+.lb-cell span{display:none;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.lb-cell b{font-size:.86rem;font-weight:800;color:var(--ink-soft)}
+.lb-cell.pts b{font-family:var(--display);font-size:1.12rem;color:var(--gold)}
+.lb-empty{display:flex;align-items:center;gap:18px;padding:24px;border-radius:18px;border:1px dashed var(--line-strong);background:rgba(255,255,255,.02);margin-top:6px}
+.lb-empty .lb-empty-icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none;color:var(--gold);background:rgba(244,198,106,.1);border:1px solid rgba(244,198,106,.25)}
+.lb-empty strong{display:block;font-family:var(--display);font-size:1.2rem;font-weight:700;margin-bottom:3px}
+.lb-empty p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.55}
+
+/* ============ NAME GATE ============ */
+.gate{position:fixed;inset:0;z-index:100;display:flex;padding:20px 16px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.gate[hidden]{display:none}
+.gate-backdrop{position:fixed;inset:0;background:radial-gradient(800px 560px at 50% 0%,rgba(244,198,106,.14),transparent 60%),radial-gradient(700px 600px at 15% 100%,rgba(99,230,214,.12),transparent 60%),rgba(5,8,15,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:fadeIn .35s ease both}
+.gate-card{position:relative;flex:none;width:100%;max-width:470px;margin:auto;padding:clamp(26px,4vw,40px);border-radius:28px;border:1px solid rgba(244,198,106,.24);background:linear-gradient(160deg,rgba(24,38,64,.98),rgba(9,15,28,.99));box-shadow:0 50px 130px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.09);text-align:center;animation:gateIn .55s var(--ease-spring) both}
+.gate-card::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(140deg,rgba(244,198,106,.5),transparent 35%,transparent 65%,rgba(99,230,214,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.gate-seal{width:72px;height:72px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;color:#1c1306;background:linear-gradient(140deg,#fbe2a8,#e2a746);box-shadow:0 16px 36px rgba(244,198,106,.28),inset 0 1px 0 rgba(255,255,255,.55);animation:sealFloat 5s ease-in-out infinite}
+.gate-card .kicker{justify-content:center;color:var(--gold)}
+.gate-card .kicker::before{display:none}
+.gate-card h2{font-family:var(--display);font-size:clamp(1.85rem,4.5vw,2.5rem);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:12px 0 10px;text-wrap:balance}
+.gate-card>p{color:var(--muted);font-size:.92rem;line-height:1.62;margin:0 auto 22px;max-width:38ch}
+.gate-form{text-align:left}
+.gate-form label{display:block;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 3px}
+.gate-field{position:relative}
+.gate-field svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+.gate-field input{width:100%;height:56px;padding:0 16px 0 46px;border-radius:15px;border:1px solid var(--line-strong);background:rgba(7,12,22,.7);color:var(--ink);font:700 1.02rem/1 var(--body);outline:none;transition:border-color .2s,box-shadow .2s}
+.gate-field input::placeholder{color:var(--faint);font-weight:500}
+.gate-field input:focus{border-color:rgba(244,198,106,.8);box-shadow:0 0 0 4px rgba(244,198,106,.12)}
+.gate-error{min-height:20px;margin:7px 3px 0;font-size:.78rem;font-weight:700;color:var(--red)}
+.gate-submit{width:100%;margin-top:8px;min-height:52px;font-size:.96rem}
+.gate-note{font-size:.72rem!important;color:var(--faint)!important;margin:16px 0 0!important;line-height:1.5!important}
+.gate-cancel{display:inline-block;margin-top:14px;background:none;border:0;padding:4px 8px;color:var(--muted);font:700 .78rem/1 var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.gate-cancel:hover{color:var(--ink)}
+body.gate-open{overflow:hidden}
+@keyframes gateIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes sealFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.toast{position:fixed;left:50%;bottom:26px;z-index:110;transform:translate(-50%,18px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:999px;border:1px solid rgba(244,198,106,.32);background:rgba(12,20,36,.96);color:var(--ink);font-size:.84rem;font-weight:700;box-shadow:0 20px 50px rgba(0,0,0,.5);transition:opacity .25s,transform .25s var(--ease);max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ ANIMATIONS ============ */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(5%,4%) scale(1.12)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,198,106,.35)}70%{box-shadow:0 0 0 8px rgba(244,198,106,0)}100%{box-shadow:0 0 0 0 rgba(244,198,106,0)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@keyframes viewIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+#home.view-in,.view-in{animation:viewIn .5s var(--ease) both}
+
+/* ============ POLISH & LAYOUT FIXES ============ */
+.card-body{display:block;align-self:end}
+.mode-grid{grid-template-columns:repeat(12,1fr)}
+.mode-card{grid-column:span 4}
+.mode-card.featured{grid-column:span 12}
+.mode-card.half{grid-column:span 6}
+.mode-card:not(.featured){gap:12px}
+.m-foot{margin-top:auto}
+.podium.single{grid-template-columns:minmax(0,340px);justify-content:center}
+.podium.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px;margin-inline:auto;width:100%}
+.me-tag{display:inline-block;padding:2px 6px;margin-left:3px;border-radius:999px;background:rgba(99,230,214,.16);border:1px solid rgba(99,230,214,.35);color:var(--aqua);font:800 .54rem/1.25 var(--body);letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+.podium-name .me-tag{font-size:.52rem}
+#question:focus{outline:none}
+.result-foot b{color:var(--ink-soft);font-weight:700}
+.tf-btn.correct .tf-icon{background:rgba(95,227,164,.16);border-color:rgba(95,227,164,.45);color:var(--green)}
+.tf-btn.selected.correct .tf-icon{background:var(--green);border-color:var(--green);color:#062016}
+.card-body h3{margin-top:0}
+.tf-btn .tf-mark svg{display:block}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1020px){
+  .header-note{display:none}
+  .chapter-grid{grid-template-columns:repeat(2,1fr)}
+  .chapter-card,.chapter-card:nth-child(1),.chapter-card:nth-child(2){grid-column:span 1;min-height:250px}
+  .chapter-card:nth-child(5),.chapter-card.all{grid-column:span 2}
+  .mode-grid{grid-template-columns:repeat(2,1fr)}
+  .mode-card,.mode-card.featured,.mode-card.half{grid-column:span 1}
+  .mode-card.half[data-mode="match"]{grid-column:span 2}
+  .mode-card.featured{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start}
+  .mode-card.featured .m-art{display:none}
+  .mode-card.random-card{grid-column:span 2;min-height:150px;display:grid;grid-template-columns:1fr auto;align-items:center}
+  .mode-card.random-card .m-foot{border-top:0;padding-top:0}
+}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:34px;gap:26px}
+  .hero-copy{max-width:56ch}
+  .hero-visual{min-height:0;margin-top:2px}
+  .dial{width:min(100%,400px)}
+  .year-chip{font-size:.8rem;padding:6px 10px}
+  .section-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .section-head p{max-width:54ch}
+  .result-top{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .result-copy p{margin-inline:auto}
+  .result-tags{justify-content:center}
+  .result-actions{justify-content:center}
+  .result-foot{justify-content:center;text-align:center}
+}
+@media (max-width:640px){
+  .shell{width:min(1240px,100% - 32px)}
+  .header-inner{padding:11px 0}
+  .brand-mark{width:38px;height:38px;border-radius:12px}
+  .brand-text strong{font-size:1.08rem}
+  .brand-text span{font-size:.53rem;letter-spacing:.17em}
+  .score-chip{padding:7px 12px 7px 10px;font-size:.78rem}
+  .hero{padding-top:28px}
+  .hero h1{font-size:clamp(2.9rem,14vw,4.3rem);margin:18px 0 18px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%}
+  .hero-stats{gap:18px;justify-content:space-between}
+  .stat strong{font-size:1.45rem}
+  .stat span{font-size:.6rem;letter-spacing:.1em}
+  .dial{width:min(100%,330px)}
+  .quick-orb strong{font-size:1.15rem}
+  .quick-orb small{font-size:.58rem}
+  .quick-orb .orb-kicker{font-size:.5rem}
+  .year-chip{font-size:.72rem;padding:5px 9px;gap:5px}
+  .yr-1{left:11%}.yr-2{right:8%}.yr-4{right:10%}.yr-5{left:10%}.yr-3{right:-2%}.yr-6{left:-2%}
+  .ticker{margin-bottom:42px}
+  .ticker-group{gap:24px;padding-right:24px}
+  .ticker-item{font-size:.9rem}
+  .chapter-grid{grid-template-columns:1fr}
+  .chapter-card,.chapter-card:nth-child(1),.chapter-card:nth-child(2),.chapter-card:nth-child(5),.chapter-card.all{grid-column:span 1}
+  .chapter-card{min-height:220px;padding:22px;border-radius:20px}
+  .chapter-card.all{grid-template-columns:1fr;gap:18px;padding:22px}
+  .all-side{justify-content:space-between}
+  .arena-head{align-items:flex-start;margin-top:26px}
+  .arena-title{gap:14px;align-items:flex-start}
+  .arena-icon{width:54px;height:54px;border-radius:16px}
+  .arena-head-side{align-items:flex-start}
+  .mode-grid{grid-template-columns:1fr}
+  .mode-card,.mode-card.featured,.mode-card.half,.mode-card.half[data-mode="match"]{grid-column:span 1}
+  .mode-card{min-height:0;padding:22px;border-radius:20px}
+  .mode-card.featured{padding:24px}
+  .mode-card.random-card{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+  .mode-card.random-card .m-foot{border-top:1px solid var(--line);padding-top:14px}
+  .quiz-top{gap:10px}
+  .quiz-card{border-radius:22px;padding:20px 16px 18px}
+  .q-text{font-size:clamp(1.4rem,7vw,1.85rem)}
+  .answers{grid-template-columns:1fr}
+  .answers.tf-grid{grid-template-columns:1fr;gap:11px}
+  .tf-btn{min-height:88px;padding:16px 18px;border-radius:18px}
+  .tf-btn .tf-icon{width:44px;height:44px;border-radius:13px}
+  .tf-btn .tf-key{display:none}
+  .match-grid{grid-template-columns:1fr}
+  .q-actions{flex-direction:column-reverse;align-items:stretch}
+  .q-actions .btn{width:100%}
+  .kbd-hint{display:none}
+  .feedback{padding:16px 15px 16px 50px}
+  .feedback .fb-icon{left:13px;top:16px}
+  .result-card{border-radius:22px;padding:24px 16px 22px}
+  .result-stats{grid-template-columns:1fr;gap:8px}
+  .r-stat{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px}
+  .r-stat span{margin:0}
+  .result-actions{flex-direction:column}
+  .result-actions .btn{width:100%}
+  .footer-inner{justify-content:center;text-align:center}
+}
+
+@media (max-width:860px){
+  .nav-btn span{display:none}
+  .nav-btn{padding:0 11px}
+  .profile-btn{max-width:150px}
+  .lb-shell{border-radius:22px}
+}
+@media (max-width:640px){
+  .header-nav{gap:4px}
+  .nav-btn{min-height:36px;padding:0 9px}
+  .profile-btn{padding:3px;min-height:36px;gap:0;max-width:none}
+  .profile-btn .avatar{width:30px;height:30px}
+  .profile-btn .p-name,.profile-btn>svg{display:none}
+  .score-chip .pts-label{display:none}
+  .score-chip{padding:8px 10px;gap:5px}
+  .podium{gap:7px}
+  .podium-card{padding:14px 7px;border-radius:16px}
+  .podium-card.first{padding-top:20px}
+  .podium-card .avatar{width:38px;height:38px;font-size:.86rem}
+  .podium-card.first .avatar{width:44px;height:44px;font-size:.98rem}
+  .podium-name{font-size:.8rem}
+  .podium-title{font-size:.54rem;letter-spacing:.08em}
+  .podium-pts{font-size:1.12rem}
+  .lb-row{grid-template-columns:26px minmax(0,1fr) auto auto;gap:8px;padding:11px 12px}
+  .lb-row .lb-who .avatar{display:none}
+  .lb-cell.quests{display:none}
+  .lb-cell b{font-size:.8rem}
+  .lb-cell.pts b{font-size:1rem}
+  .lb-empty{flex-direction:column;align-items:flex-start;text-align:left;gap:12px;padding:20px}
+  .gate-card{border-radius:22px;padding:26px 20px}
+  .gate-seal{width:60px;height:60px;border-radius:18px}
+  .gate-seal svg{width:28px;height:28px}
+}
+@media (max-height:620px){
+  .gate{padding:12px 16px}
+  .gate-card{padding:18px 26px;border-radius:24px}
+  .gate-seal{width:48px;height:48px;border-radius:15px;margin-bottom:9px}
+  .gate-seal svg{width:26px;height:26px}
+  .gate-card h2{font-size:clamp(1.55rem,4.5vw,2rem);margin:7px 0 6px}
+  .gate-card>p{margin-bottom:12px;line-height:1.5;font-size:.86rem}
+  .gate-form label{margin-bottom:5px}
+  .gate-field input{height:48px}
+  .gate-error{min-height:16px;margin-top:4px}
+  .gate-submit{min-height:46px;margin-top:2px}
+  .gate-note{margin-top:8px!important;line-height:1.4!important}
+  .gate-cancel{margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3c5 0 7 10 12 10h3M18 14l3 3-3 3M3 17h3c1.7 0 3-1.1 4.1-2.8M14.5 8.3C15.4 7.5 16.6 7 18 7h3M18 4l3 3-3 3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2.6 2.8 5.9 6.4.9-4.7 4.5 1.2 6.4-5.7-3.1-5.7 3.1 1.2-6.4L2.8 9.4l6.4-.9L12 2.6Z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 4h12v5a6 6 0 0 1-12 0V4ZM6 6H3v2a4 4 0 0 0 4 4M18 6h3v2a4 4 0 0 1-4 4M12 15v4M8 21h8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.2"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3ZM12 9v5M12 17h.01"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 8 4 3 5-6 5 6 4-3-2 10H5L3 8ZM5 21h14"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 9 12 4l9 5M4 10h16M6 10v7M10 10v7M14 10v7M18 10v7M3 20h18"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5M6 6l3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z"/></symbol>
+    <symbol id="i-industry" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V7l6 3v11H3Z"/><path d="M7 17h2M12 17h2M17 17h1"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6Zm0 0v14.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-2.5 6a2.8 2.8 0 0 0 5 0L5 7ZM19 7l-2.5 6a2.8 2.8 0 0 0 5 0L19 7Z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20ZM14 7l3 3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.5-3A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  </defs>
+</svg>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <button class="brand" type="button" id="brandBtn" aria-label="History Quest — go to home">
+      <span class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-compass"></use></svg></span>
+      <span class="brand-text"><strong>History Quest</strong><span>CBSE · Class 10</span></span>
+    </button>
+    <div class="header-right">
+      <nav class="header-nav" aria-label="Rankings and player">
+        <button class="nav-btn" type="button" id="lbBtn" title="View leaderboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-trophy"></use></svg><span>Leaderboard</span></button>
+        <button class="profile-btn" type="button" id="profileBtn" title="Switch player"><span class="avatar" id="headerAvatar" aria-hidden="true">?</span><span class="p-name" id="headerName">Guest</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+      </nav>
+      <div class="score-chip" id="scoreChip" aria-label="Current quiz score"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg><b id="score">0</b><span class="pts-label">pts</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="home">
+    <div class="shell">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy-wrap">
+          <span class="hero-eyebrow"><i></i>CBSE Class 10 · History</span>
+          <h1 id="heroTitle">Make history <em>your game.</em></h1>
+          <p class="hero-copy">Five chapters. Six ways to play. One leaderboard. <strong>History Quest</strong> turns your revision into a fast, addictive arena — with every true/false answer shuffled so no two rounds ever feel the same.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" id="chooseEraBtn">Choose your era <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-down"></use></svg></button>
+            <button class="btn btn-ghost" type="button" id="quickPlay"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-shuffle"></use></svg>Surprise quest</button>
+          </div>
+          <div class="hero-stats" aria-label="Quiz facts">
+            <div class="stat"><strong id="statChapters">5</strong><span>Chapters</span></div>
+            <div class="stat"><strong id="statQuestions">0</strong><span>Questions inside</span></div>
+            <div class="stat"><strong>6</strong><span>Ways to play</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Time compass">
+          <div class="dial">
+            <span class="ring ring-outer" aria-hidden="true"></span>
+            <span class="ring ring-ticks" aria-hidden="true"></span>
+            <span class="ring ring-mid" aria-hidden="true"></span>
+            <span class="ring ring-inner" aria-hidden="true"></span>
+            <span class="year-chip yr-1" style="--c:#f4c66a"><i></i>1789</span>
+            <span class="year-chip yr-2" style="--c:#b9a2ff"><i></i>1517</span>
+            <span class="year-chip yr-3" style="--c:#8cb7ff"><i></i>1854</span>
+            <span class="year-chip yr-4" style="--c:#ff9d5c"><i></i>1919</span>
+            <span class="year-chip yr-5" style="--c:#ff9d5c"><i></i>1930</span>
+            <span class="year-chip yr-6" style="--c:#63e6d6"><i></i>1944</span>
+            <button class="quick-orb" type="button" id="orbBtn" aria-label="Start a surprise mixed quest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-shuffle"></use></svg>
+              <span class="orb-kicker">Feeling lucky?</span>
+              <strong>Surprise me</strong>
+              <small>Random mixed quest</small>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item"><b>1789</b> French Revolution begins <i></i></span>
+          <span class="ticker-item"><b>1517</b> Ninety-Five Theses <i></i></span>
+          <span class="ticker-item"><b>1854</b> Bombay's first cotton mill <i></i></span>
+          <span class="ticker-item"><b>1919</b> Jallianwala Bagh <i></i></span>
+          <span class="ticker-item"><b>1930</b> Dandi March <i></i></span>
+          <span class="ticker-item"><b>1944</b> Bretton Woods <i></i></span>
+          <span class="ticker-item"><b>1579</b> First Tamil book printed <i></i></span>
+          <span class="ticker-item"><b>1861</b> Italy proclaimed united <i></i></span>
+          <span class="ticker-item"><b>1878</b> Vernacular Press Act <i></i></span>
+        </div>
+        <div class="ticker-group">
+          <span class="ticker-item"><b>1789</b> French Revolution begins <i></i></span>
+          <span class="ticker-item"><b>1517</b> Ninety-Five Theses <i></i></span>
+          <span class="ticker-item"><b>1854</b> Bombay's first cotton mill <i></i></span>
+          <span class="ticker-item"><b>1919</b> Jallianwala Bagh <i></i></span>
+          <span class="ticker-item"><b>1930</b> Dandi March <i></i></span>
+          <span class="ticker-item"><b>1944</b> Bretton Woods <i></i></span>
+          <span class="ticker-item"><b>1579</b> First Tamil book printed <i></i></span>
+          <span class="ticker-item"><b>1861</b> Italy proclaimed united <i></i></span>
+          <span class="ticker-item"><b>1878</b> Vernacular Press Act <i></i></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="shell">
+      <section id="chapters" aria-labelledby="chaptersTitle">
+        <div class="section-head">
+          <div>
+            <span class="kicker">01 — Pick your era</span>
+            <h2 id="chaptersTitle">Where do we travel first?</h2>
+          </div>
+          <p>Choose one chapter for a focused mission, or take on all five in a single mixed quest.</p>
+        </div>
+        <div class="chapter-grid" id="chapterGrid"></div>
+      </section>
+    </div>
+
+    <div class="shell">
+      <section class="leaderboard-sec" id="leaderboardSec" aria-labelledby="lbTitle">
+        <div class="lb-shell">
+          <div class="lb-head">
+            <div>
+              <span class="kicker">Hall of fame</span>
+              <h3 id="lbTitle">The leaderboard</h3>
+              <p>Every completed quest adds its points to your name. Top three claim the podium.</p>
+            </div>
+            <button class="btn-quiet" type="button" id="changePlayerBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-user"></use></svg>Change player</button>
+          </div>
+          <div id="lbContent"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="shell">
+    <section id="modes" hidden aria-labelledby="arenaTitle">
+      <div class="arena-head" id="arenaHead">
+        <div class="arena-title">
+          <span class="arena-icon" id="arenaIcon" aria-hidden="true"></span>
+          <div>
+            <span class="kicker">Step 02 — Pick your game</span>
+            <h2 id="arenaTitle"></h2>
+            <p id="arenaDesc"></p>
+          </div>
+        </div>
+        <div class="arena-head-side">
+          <button class="btn-quiet" type="button" onclick="showHome(true)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-left"></use></svg>All chapters</button>
+          <span class="arena-progress-note" id="arenaNote"></span>
+        </div>
+      </div>
+      <div class="mode-grid" id="modeGrid"></div>
+      <div class="modes-hint">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-zap"></use></svg>
+        <span><b>+10 points</b> per correct answer. True/False runs pick 10 questions, shuffle the facts, and never fall into a True–False pattern.</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="shell">
+    <section id="quiz" hidden aria-labelledby="question">
+      <div class="quiz-top">
+        <button class="btn-quiet" type="button" id="exitBtn" onclick="exitQuiz()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Exit quest</button>
+        <div class="quiz-crumb" id="quizCrumb"></div>
+        <div class="quiz-status"><span class="q-counter" id="counter"></span></div>
+      </div>
+      <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="bar"></div></div>
+      <article class="quiz-card" id="quizCard">
+        <div class="q-head">
+          <span class="kind-chip" id="kind"></span>
+          <span class="points-chip"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>+10 pts</span>
+        </div>
+        <h2 class="q-text" id="question" tabindex="-1"></h2>
+        <p class="q-sub" id="qSub"></p>
+        <div class="q-area" id="area"></div>
+        <div class="notice" id="notice" role="alert"></div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <div class="q-actions">
+          <div class="kbd-hint" id="kbdHint" aria-hidden="true"></div>
+          <button class="btn btn-primary" type="button" id="check" onclick="primaryAction()">Check answer <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <div class="shell">
+    <section id="result" hidden aria-labelledby="resultTitle">
+      <div class="result-card" id="resultCard">
+        <div class="result-top">
+          <div class="score-ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#63e6d6"/><stop offset="55%" stop-color="#f4c66a"/><stop offset="100%" stop-color="#ff9d5c"/></linearGradient></defs>
+              <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+              <circle class="ring-fill" id="scoreRingFill" cx="60" cy="60" r="54"></circle>
+            </svg>
+            <div class="ring-value"><strong id="resultPct">0%</strong><span>Accuracy</span></div>
+          </div>
+          <div class="result-copy">
+            <span class="kicker" id="resultKicker">Quest complete</span>
+            <h2 id="resultTitle" tabindex="-1"></h2>
+            <p id="resultSub"></p>
+            <div class="result-tags" id="resultTags"></div>
+          </div>
+        </div>
+        <div class="result-stats">
+          <div class="r-stat"><span>Correct</span><strong id="statCorrect">0 <small>/ 0</small></strong></div>
+          <div class="r-stat"><span>Points earned</span><strong id="statPoints">0 <small>pts</small></strong></div>
+          <div class="r-stat"><span>Leaderboard rank</span><strong id="statRank">—</strong></div>
+        </div>
+        <details class="review hidden" id="reviewBox">
+          <summary>
+            <span class="rev-left"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-book"></use></svg><span id="reviewTitle">Review the misses</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </summary>
+          <div class="review-list" id="reviewList"></div>
+        </details>
+        <div class="result-actions">
+          <button class="btn btn-primary" type="button" id="retryBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-shuffle"></use></svg>Play again</button>
+          <button class="btn btn-ghost" type="button" id="resultModesBtn">Change game mode</button>
+          <button class="btn btn-ghost" type="button" onclick="showHome(true)">Choose another era</button>
+        </div>
+        <p class="result-foot" id="resultFoot"></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <span><b>History Quest</b> · CBSE Class 10 History</span>
+    <span>Names and scores are saved on this device only · Made for curious minds</span>
+  </div>
+</footer>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="gate" id="nameGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <div class="gate-backdrop" id="gateBackdrop"></div>
+  <div class="gate-card">
+    <div class="gate-seal" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-compass"></use></svg></div>
+    <span class="kicker">Your archive pass</span>
+    <h2 id="gateTitle">Every legend needs a name.</h2>
+    <p id="gateCopy">Enter your name to join the leaderboard, save your points and begin your History Quest.</p>
+    <form class="gate-form" id="nameForm" novalidate>
+      <label for="playerName">Your name</label>
+      <div class="gate-field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-user"></use></svg>
+        <input id="playerName" name="playerName" type="text" maxlength="20" autocomplete="nickname" placeholder="e.g. Aarav" aria-describedby="gateError">
+      </div>
+      <p class="gate-error" id="gateError" role="alert"></p>
+      <button class="btn btn-primary gate-submit" type="submit" id="gateSubmit">Enter the archive <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+      <div style="text-align:center"><button class="gate-cancel hidden" type="button" id="gateCancel">Cancel</button></div>
+    </form>
+    <p class="gate-note">Your name and scores stay on this device — no sign-up, no email.</p>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ================= DATA ================= */
+const chapters=[
+  {id:'europe',name:'The Rise of Nationalism in Europe',short:'Nationalism in Europe',icon:'landmark',desc:'French Revolution, Germany, Italy and the idea of the nation-state.'},
+  {id:'india',name:'Nationalism in India',short:'Nationalism in India',icon:'wheel',desc:'Satyagraha, Non-Cooperation, Civil Disobedience and the Salt March.'},
+  {id:'global',name:'The Making of a Global World',short:'A Global World',icon:'globe',desc:'Trade routes, migration, indentured labour and the Great Depression.'},
+  {id:'industry',name:'The Age of Industrialisation',short:'Industrialisation',icon:'industry',desc:'Factories, workers, weavers and the rise of industrial cities.'},
+  {id:'print',name:'Print Culture and the Modern World',short:'Print Culture',icon:'book',desc:'From woodblocks and Gutenberg to newspapers and the Vernacular Press Act.'}
+];
+const MODES={
+  all:{name:'Mixed quest',icon:'layers',desc:'Every question type in one 12-question run.',badge:'Best start'},
+  tf:{name:'True / False',icon:'scale',desc:'Ten rapid verdicts. Shuffled facts, shuffled answers, zero patterns.',badge:'Shuffled'},
+  mcq:{name:'MCQs',icon:'bulb',desc:'Four options, one right answer, no half measures.'},
+  fill:{name:'Fill in the blanks',icon:'pen',desc:'Type the missing year, name or term.'},
+  short:{name:'Short answers',icon:'chat',desc:'Explain the idea in a sentence or two.'},
+  match:{name:'Match-up',icon:'link',desc:'Connect people, events and ideas.'}
+};
+const MODE_ORDER=['all','tf','mcq','fill','short','match'];
+const QUIZ_CAPS={mcq:8,fill:6,short:4,match:3};
+const Q=(chapter,t,q,a,e,o,pairs)=>({chapter,t,q,a,e,o,pairs});
+const bank=[
+  /* ---------- EUROPE ---------- */
+  Q('europe','mcq','When did the French Revolution begin?','1789','The French Revolution began in 1789 and helped spread the idea of nationalism across Europe.', ['1776','1789','1815','1848']),
+  Q('europe','mcq','Who hosted the Congress of Vienna in 1815?','Duke Metternich','The Austrian Chancellor Duke Metternich hosted the Congress of Vienna in 1815.',['Napoleon','Mazzini','Duke Metternich','Bismarck']),
+  Q('europe','mcq','Who founded Young Italy?','Giuseppe Mazzini','Mazzini founded Young Italy in 1831 and Young Europe in 1832.',['Garibaldi','Cavour','Giuseppe Mazzini','Victor Emmanuel II']),
+  Q('europe','mcq','The Zollverein was formed in which year?','1834','The Zollverein was a customs union of German states formed in 1834.',['1815','1830','1834','1848']),
+  Q('europe','mcq','Who led the unification of Germany?','Otto von Bismarck','Bismarck used Prussian power and diplomacy to lead German unification.',['Cavour','Otto von Bismarck','Garibaldi','Lord Byron']),
+  Q('europe','mcq','Which treaty recognised Greece as an independent nation in 1832?','Treaty of Constantinople','The Treaty of Constantinople (1832) recognised Greece as an independent nation.',['Treaty of Versailles','Treaty of Constantinople','Treaty of Vienna','Treaty of Paris']),
+  Q('europe','mcq','Who was proclaimed King of united Italy in 1861?','Victor Emmanuel II','Victor Emmanuel II, King of Sardinia-Piedmont, was proclaimed King of united Italy in 1861.',['Giuseppe Mazzini','Otto von Bismarck','Victor Emmanuel II','Louis Philippe']),
+  Q('europe','mcq','Which female allegory was chosen to represent the French nation?','Marianne','Marianne, often shown with a red cap and the tricolour, became the allegory of the French nation.',['Germania','Britannia','Marianne','Athena']),
+  Q('europe','fill','The French Revolution began in the year _____.','1789','The French Revolution began in 1789.'),
+  Q('europe','fill','The German Empire was proclaimed in _____.','1871','The German Empire was proclaimed in January 1871 at Versailles.'),
+  Q('europe','fill','The customs union formed in 1834 was called the _____.','Zollverein','The Zollverein removed trade barriers among many German states.'),
+  Q('europe','fill','The Act of Union of _____ united England and Scotland.','1707','The Act of Union of 1707 created the United Kingdom of Great Britain.'),
+  Q('europe','fill','The Frankfurt Parliament met in St Paul’s Church in the city of _____.','Frankfurt','The Frankfurt Parliament convened in Frankfurt in May 1848.'),
+  Q('europe','fill','The Greek war of independence began in the year _____.','1821','The Greek war of independence began in 1821 and led to independence in 1832.'),
+  Q('europe','short','Who was Giuseppe Mazzini? Name one organisation he founded.',['italian revolutionary','young italy'],'Mazzini was an Italian revolutionary who founded Young Italy in 1831 (and Young Europe in 1832).'),
+  Q('europe','short','What was the main aim of the Congress of Vienna?',['restore the monarchies','restore monarchies','restore monarchy','restore old dynasties','prevent french expansion','balance of power','conservative order'],'The Congress of Vienna (1815) aimed to restore the monarchies overthrown by Napoleon, contain French expansion and preserve the balance of power in Europe.'),
+  Q('europe','match','Match the personality with the correct role.',null,'Mazzini—Young Italy; Bismarck—German unification; Garibaldi—volunteers in southern Italy; Cavour—Chief Minister of Sardinia-Piedmont.',null,[['Mazzini','Founded Young Italy'],['Bismarck','Led German unification'],['Garibaldi','Led volunteers in southern Italy'],['Cavour','Chief Minister of Sardinia-Piedmont']]),
+  Q('europe','match','Match each allegory symbol with what it stood for.',null,'Broken chains—being freed; breastplate with eagle—strength of the German empire; crown of oak leaves—heroism; olive branch around the sword—willingness to make peace.',null,[['Broken chains','Being freed'],['Breastplate with eagle','Strength of the German empire'],['Crown of oak leaves','Heroism'],['Olive branch around sword','Willingness to make peace']]),
+
+  /* ---------- INDIA ---------- */
+  Q('india','mcq','Who returned to India from South Africa in 1915?','Mahatma Gandhi','Gandhi returned to India in January 1915.',['Jawaharlal Nehru','Mahatma Gandhi','Subhas Chandra Bose','Bal Gangadhar Tilak']),
+  Q('india','mcq','The Jallianwala Bagh massacre took place in which year?','1919','The massacre took place on 13 April 1919 in Amritsar.',['1915','1917','1919','1922']),
+  Q('india','mcq','Who led the peasants in Awadh?','Baba Ramchandra','Baba Ramchandra led the peasant movement in Awadh.',['Alluri Sitaram Raju','Baba Ramchandra','C. R. Das','Sardar Patel']),
+  Q('india','mcq','The Non-Cooperation Movement was withdrawn in 1922 after which incident?','Chauri Chaura','Gandhi withdrew the movement after the violent Chauri Chaura incident in February 1922.',['Dandi March','Kakori incident','Chauri Chaura','Jallianwala Bagh']),
+  Q('india','mcq','Who wrote the hymn ‘Vande Mataram’?','Bankim Chandra Chattopadhyay','Bankim Chandra Chattopadhyay wrote ‘Vande Mataram’ as a hymn to the motherland.',['Rabindranath Tagore','Bankim Chandra Chattopadhyay','Abanindranath Tagore','Mahatma Gandhi']),
+  Q('india','mcq','In which year was the Poona Pact signed?','1932','The Poona Pact between Gandhi and Ambedkar was signed in September 1932.',['1919','1929','1932','1935']),
+  Q('india','mcq','Who led the militant guerrilla movement in the Gudem Hills of Andhra Pradesh?','Alluri Sitaram Raju','Alluri Sitaram Raju led the Gudem Hills movement, inspired by Gandhiji and the Non-Cooperation Movement.',['Baba Ramchandra','Alluri Sitaram Raju','Jawaharlal Nehru','C. R. Das']),
+  Q('india','mcq','Where did the Salt March end on 6 April 1930?','Dandi','Gandhi reached Dandi on 6 April 1930 and ceremonially made salt by boiling sea water.',['Sabarmati','Dandi','Champaran','Lahore']),
+  Q('india','mcq','Who painted the famous image of Bharat Mata in 1905?','Abanindranath Tagore','Abanindranath Tagore painted Bharat Mata as an ascetic, calm and divine figure in 1905.',['Rabindranath Tagore','Natesa Sastri','Abanindranath Tagore','Raja Ravi Varma']),
+  Q('india','fill','The Jallianwala Bagh massacre took place in the year _____.','1919','The massacre took place in 1919.'),
+  Q('india','fill','Gandhi began the famous Salt March in the year _____.','1930','The Salt March began in March 1930.'),
+  Q('india','fill','The Rowlatt Act was passed in the year _____.','1919','The Rowlatt Act was passed in 1919.'),
+  Q('india','fill','The Poona Pact was signed in the year _____.','1932','The Poona Pact was signed in 1932.'),
+  Q('india','fill','The Inland Emigration Act was passed in the year _____.','1859','The Inland Emigration Act of 1859 restricted plantation workers from leaving tea gardens without permission.'),
+  Q('india','short','What was the main idea of satyagraha?',['truth','non violence','non-violence'],'Satyagraha was based on truth and non-violence, using peaceful resistance against injustice.'),
+  Q('india','short','Why did Mahatma Gandhi withdraw the Non-Cooperation Movement?',['chauri chaura','violence','violent'],'Gandhi withdrew the movement after the Chauri Chaura incident in February 1922, when a violent crowd burnt a police station and killed 22 policemen.'),
+  Q('india','short','What did ‘swaraj’ mean for plantation workers?',['freedom of movement','retain a link with the village','retain link','move freely','village'],'For plantation workers, swaraj meant the freedom to move freely and to retain a link with the village they came from.'),
+  Q('india','match','Match the event with its year.',null,'Champaran—1917; Jallianwala Bagh—1919; Non-Cooperation—1920; Dandi March—1930.',null,[['Champaran Satyagraha','1917'],['Jallianwala Bagh','1919'],['Non-Cooperation Movement','1920'],['Dandi March','1930']]),
+  Q('india','match','Match the leader with the region or movement.',null,'Baba Ramchandra—Awadh peasants; Alluri Sitaram Raju—Gudem Hills; Muhammad Ali—Khilafat movement; Abanindranath Tagore—Bharat Mata painting.',null,[['Baba Ramchandra','Awadh peasants'],['Alluri Sitaram Raju','Gudem Hills'],['Muhammad Ali','Khilafat movement'],['Abanindranath Tagore','Bharat Mata painting']]),
+  /* ---------- GLOBAL ---------- */
+  Q('global','mcq','Which disease spread among the people of the Americas after European conquest?','Smallpox','Smallpox and other diseases brought by European conquerors devastated indigenous communities.',['Malaria','Smallpox','Cholera','Influenza']),
+  Q('global','mcq','Which country was known for indentured labourers travelling to the Caribbean?','India','Many Indian workers travelled under indenture to plantations in the Caribbean and elsewhere.',['Japan','India','Russia','Canada']),
+  Q('global','mcq','Which precious metals drew Europeans to the Americas?','Gold and silver','Gold and silver from the Americas financed European trade with Asia.',['Iron and coal','Gold and silver','Copper and tin','Bronze and lead']),
+  Q('global','mcq','Which group was formed by developing countries to demand a New International Economic Order?','Group of 77','The Group of 77, formed in the 1960s, demanded a New International Economic Order.',['Group of 7','Group of 77','League of Nations','Warsaw Pact']),
+  Q('global','mcq','Which crop’s failure in mid-1840s Ireland caused mass starvation?','Potato','Ireland’s poorest peasants depended heavily on potatoes; crop disease in the mid-1840s caused mass starvation.',['Potato','Maize','Wheat','Rice']),
+  Q('global','mcq','During the Great Depression, India became an exporter of which precious metal?','Gold','India became an exporter of precious metals, notably gold, during the Great Depression.',['Silver','Gold','Copper','Iron']),
+  Q('global','mcq','Rinderpest was a devastating disease of which animal?','Cattle','Rinderpest was a cattle plague that swept through Africa in the 1890s.',['Cattle','Horses','Sheep','Camels']),
+  Q('global','mcq','Which conference of 1944 established the IMF and the World Bank?','Bretton Woods Conference','The Bretton Woods Conference of July 1944 established the IMF and the World Bank.',['Bretton Woods Conference','Congress of Vienna','Paris Peace Conference','Bandung Conference']),
+  Q('global','fill','The Great Depression began in the year _____.','1929','The Great Depression began in 1929.'),
+  Q('global','fill','The system of recruiting workers under a contract for a fixed period was called _____.',['indentured labour','indentured labor','indenture'],'Indentured labour involved a contract to work for a fixed number of years, often on plantations.'),
+  Q('global','fill','The Bretton Woods Conference was held in the year _____.','1944','The Bretton Woods Conference was held in 1944.'),
+  Q('global','fill','Rinderpest arrived in Africa in the late _____s.','1880','Rinderpest arrived in Africa in the late 1880s and killed about 90 per cent of the cattle.'),
+  Q('global','fill','The Silk Routes thrived almost till the _____ century.','15th','The Silk Routes existed before the Christian era and thrived almost till the fifteenth century.'),
+  Q('global','fill','Indian opium was exported mainly to _____.',['china','chinese'],'Indian opium was exported to China, while Indian indigo was exported to Britain.'),
+  Q('global','short','What were the Silk Routes?',['trade','network','routes'],'They were a network of routes linking regions of Asia with Europe and northern Africa through trade and cultural exchange.'),
+  Q('global','short','How did rinderpest change the lives of Africans?',['cattle','labour','labor','wage','livelihood'],'Rinderpest killed about 90 per cent of African cattle, destroying livelihoods and forcing many people into wage labour.'),
+  Q('global','short','What was the main demand of the Group of 77?',['new international economic order','nieo','developing countries'],'The Group of 77 demanded a New International Economic Order — fairer prices for raw materials, more development assistance and better access to markets for developing countries.'),
+  Q('global','match','Match the term with its meaning.',null,'Rinderpest—cattle plague; Indentured labour—contract labour; Silk Routes—trade networks; Great Depression—world economic crisis.',null,[['Rinderpest','Cattle plague'],['Indentured labour','Contract labour'],['Silk Routes','Trade networks'],['Great Depression','World economic crisis']]),
+  Q('global','match','Match each place or group with its description.',null,'Caribbean, Mauritius and Fiji—destinations of Indian indentured labour; Group of 77—demanded a New International Economic Order; Bretton Woods—birthplace of the IMF and World Bank; Americas—source of potatoes and maize for Europe.',null,[['Caribbean, Mauritius, Fiji','Destinations of Indian indentured labour'],['Group of 77','Demanded a New International Economic Order'],['Bretton Woods','Birthplace of the IMF and World Bank'],['Americas','Source of potatoes and maize for Europe']]),
+
+  /* ---------- INDUSTRY ---------- */
+  Q('industry','mcq','Who invented the Spinning Jenny?','James Hargreaves','James Hargreaves invented the Spinning Jenny in 1764.',['James Watt','James Hargreaves','Richard Arkwright','John Kay']),
+  Q('industry','mcq','Who invented the Flying Shuttle?','John Kay','John Kay invented the Flying Shuttle, which speeded up weaving.',['John Kay','James Hargreaves','Richard Arkwright','Matthew Boulton']),
+  Q('industry','mcq','Where was the first jute mill in India set up?','Bengal','The first jute mill in India was set up in Bengal in 1855.',['Bombay','Bengal','Madras','Kanpur']),
+  Q('industry','mcq','What were the paid servants of the East India Company who supervised weavers called?','Gomasthas','Gomasthas were paid servants of the Company who supervised weavers, collected supplies and fixed prices.',['Jobbers','Gomasthas','Chapmen','Guilds']),
+  Q('industry','mcq','Which city got its first spinning and weaving mill in 1874?','Madras','The first spinning and weaving mill of Madras began production in 1874.',['Bombay','Calcutta','Madras','Ahmedabad']),
+  Q('industry','mcq','In the early 1900s, over 50% of Bombay cotton mill workers came from which nearby district?','Ratnagiri','Over 50% of workers in Bombay cotton mills in 1900 came from the nearby district of Ratnagiri.',['Ratnagiri','Thane','Pune','Nashik']),
+  Q('industry','mcq','Who improved the steam engine and patented it in 1781?','James Watt','James Watt improved the steam engine and patented his engine in 1781.',['James Hargreaves','John Kay','James Watt','Richard Arkwright']),
+  Q('industry','fill','The Spinning Jenny was invented by James ______.','Hargreaves','James Hargreaves invented the Spinning Jenny.'),
+  Q('industry','fill','The first cotton mill in Bombay was set up in the year _____.','1854','The first cotton mill in Bombay was set up in 1854.'),
+  Q('industry','fill','James Watt patented his improved steam engine in the year _____.','1781','James Watt patented his improved steam engine in 1781.'),
+  Q('industry','fill','The first spinning and weaving mill of Madras was established in _____.','1874','The first spinning and weaving mill of Madras was established in 1874.'),
+  Q('industry','fill','The Flying Shuttle was invented by John ______.','Kay','John Kay invented the Flying Shuttle.'),
+  Q('industry','fill','The first jute mill in Bengal was set up in the year _____.','1855','The first jute mill in Bengal was set up in 1855.'),
+  Q('industry','short','What is proto-industrialisation?',['before factory','before factories','rural','countryside'],'It refers to a phase of large-scale industrial production before factories, when merchants organised production in the countryside for international markets.'),
+  Q('industry','short','Who were jobbers and what role did they play?',['recruit','village','worker'],'Jobbers were old and trusted workers who were given money to recruit new workers from villages and help them settle in the city.'),
+  Q('industry','short','Why did some British industrialists prefer hand labour over machines?',['cheap','seasonal','handmade','design','abundant','manual'],'In Victorian Britain, labour was plentiful and cheap, machines were costly, and seasonal or bespoke trades needed hand labour and handmade goods.'),
+  Q('industry','match','Match the inventor with the invention.',null,'James Hargreaves—Spinning Jenny; James Watt—Steam engine improvement; John Kay—Flying Shuttle; Richard Arkwright—Cotton mill.',null,[['James Hargreaves','Spinning Jenny'],['James Watt','Steam engine improvement'],['John Kay','Flying Shuttle'],['Richard Arkwright','Cotton mill']]),
+  Q('industry','match','Match the term with its meaning.',null,'Gomastha—supervised weavers for the East India Company; Jobber—recruited workers from villages; Proto-industrialisation—production before factories; Guild—association of producers.',null,[['Gomastha','Supervised weavers for the Company'],['Jobber','Recruited workers from villages'],['Proto-industrialisation','Production before factories'],['Guild','Association of producers']]),
+
+  /* ---------- PRINT ---------- */
+  Q('print','mcq','Who wrote the Ninety Five Theses?','Martin Luther','Martin Luther wrote the Ninety Five Theses in 1517, criticising the practices of the Catholic Church.',['Menocchio','Johann Gutenberg','Martin Luther','Erasmus']),
+  Q('print','mcq','Which Act of 1878 allowed the British government to censor vernacular newspapers?','Vernacular Press Act','The Vernacular Press Act of 1878 gave the government broad powers to censor Indian-language newspapers.',['Rowlatt Act','Vernacular Press Act','Inland Emigration Act','Act of Union']),
+  Q('print','mcq','Who edited the Bengal Gazette, first published in 1780?','James Augustus Hickey','James Augustus Hickey began editing the Bengal Gazette in 1780.',['Raja Rammohun Roy','James Augustus Hickey','Warren Hastings','Gangadhar Bhattacharya']),
+  Q('print','mcq','The oldest Japanese book, the Diamond Sutra, dates back to which year?','AD 868','The Buddhist Diamond Sutra, printed in AD 868, is the oldest Japanese book.',['AD 594','AD 768','AD 868','AD 1448']),
+  Q('print','mcq','Where was the first Tamil book printed in 1579?','Cochin','The first Tamil book was printed at Cochin in 1579.',['Madras','Cochin','Goa','Calcutta']),
+  Q('print','mcq','Who published the Sambad Kaumudi in 1821?','Raja Rammohun Roy','Raja Rammohun Roy published the Sambad Kaumudi in 1821.',['Raja Rammohun Roy','James Augustus Hickey','Johann Gutenberg','Martin Luther']),
+  Q('print','fill','Johann Gutenberg developed the printing press in the ____ century.',['15th','fifteenth','15'],'Gutenberg’s printing press emerged in the fifteenth century.'),
+  Q('print','fill','The first major book printed by Gutenberg was the _____.','Bible','The Gutenberg Bible was a landmark in European printing.'),
+  Q('print','fill','The oldest Japanese book, the Diamond Sutra, was printed in AD _____.','868','The Buddhist Diamond Sutra was printed in AD 868.'),
+  Q('print','fill','The Vernacular Press Act was passed in the year _____.','1878','The Vernacular Press Act was passed in 1878.'),
+  Q('print','fill','The first Tamil book was printed at Cochin in the year _____.','1579','The first Tamil book was printed at Cochin in 1579.'),
+  Q('print','short','How did print culture help spread new ideas?',['books','newspapers','pamphlets','ideas'],'Printed books, newspapers and pamphlets made ideas easier to reproduce and spread to more people.'),
+  Q('print','short','How did print help the Protestant Reformation spread?',['luther','theses','critic','reform'],'Martin Luther’s Ninety Five Theses were printed and circulated widely, allowing his criticisms of the Catholic Church to reach a large audience and spark the Reformation.'),
+  Q('print','short','What did the Vernacular Press Act of 1878 do?',['censor','vernacular','newspaper','press','seditious'],'It gave the British government broad powers to censor reports and editorials in Indian-language newspapers and to confiscate presses that published “seditious” material.'),
+  Q('print','match','Match the person with the contribution.',null,'Johann Gutenberg—printing press; Martin Luther—Ninety Five Theses; James Augustus Hickey—Bengal Gazette; Raja Rammohun Roy—Sambad Kaumudi.',null,[['Johann Gutenberg','Printing press'],['Martin Luther','Ninety Five Theses'],['James Augustus Hickey','Bengal Gazette'],['Raja Rammohun Roy','Sambad Kaumudi']]),
+  Q('print','match','Match the name with the description.',null,'Battala—cheap print publishing in Bengal; Diamond Sutra—Buddhist text printed in AD 868; Menocchio—Italian miller tried by the Inquisition; Bibliothèque Bleue—cheap French books sold by pedlars.',null,[['Battala','Cheap prints in Bengal'],['Diamond Sutra','Buddhist text printed in AD 868'],['Menocchio','Italian miller tried by the Inquisition'],['Bibliothèque Bleue','Cheap French books sold by pedlars']])
+];
+/* ================= TRUE/FALSE FACT ENGINE =================
+   Every fact stores a TRUE version and a FALSE version.
+   At quiz time the engine randomly picks which version to show,
+   picks facts randomly, randomises the answer pattern, and
+   randomises whether True or False appears on the left. */
+const TF=(chapter,t,f,e)=>({chapter,t,f,e});
+const tfFacts=[
+  /* ---------- EUROPE ---------- */
+  TF('europe','The Napoleonic Code was introduced in 1804.','The Napoleonic Code was introduced in 1815.','The Napoleonic Code (Civil Code) was introduced in 1804; it established equality before the law and the right to property.'),
+  TF('europe','The Congress of Vienna of 1815 was hosted by the Austrian Chancellor Duke Metternich.','The Congress of Vienna of 1815 was hosted by the Prussian Chancellor Otto von Bismarck.','The Congress of Vienna (1815) was hosted by the Austrian Chancellor Duke Metternich.'),
+  TF('europe','Giuseppe Mazzini founded the secret society Young Italy.','Giuseppe Mazzini founded the secret society Young Germany.','Mazzini founded Young Italy in 1831 and Young Europe in 1832.'),
+  TF('europe','The Frankfurt Parliament met in 1848.','The Frankfurt Parliament met in 1871.','The Frankfurt Parliament met in 1848 at St Paul’s Church; the German Empire was proclaimed at Versailles in 1871.'),
+  TF('europe','The Zollverein, formed in 1834, was a customs union of German states.','The Zollverein, formed in 1834, was a military alliance against France.','The Zollverein was a customs union formed in 1834; it removed trade barriers among many German states.'),
+  TF('europe','Garibaldi’s volunteer army in southern Italy was known as the Red Shirts.','Garibaldi’s volunteer army in southern Italy was known as the Black Shirts.','Garibaldi’s volunteers, the Red Shirts, marched into South Italy in 1860 and won the Kingdom of the Two Sicilies.'),
+  TF('europe','In January 1871, the German Empire was proclaimed at Versailles.','In January 1871, the German Empire was proclaimed in Frankfurt.','The German Empire was proclaimed in January 1871 in the Hall of Mirrors at Versailles.'),
+  TF('europe','The Treaty of Constantinople of 1832 recognised Greece as an independent nation.','The Treaty of Constantinople of 1832 recognised Italy as an independent nation.','The Treaty of Constantinople (1832) recognised Greece as an independent nation after its war of independence.'),
+  TF('europe','The Act of Union of 1707 united England and Scotland.','The Act of Union of 1707 united England and Ireland.','The Act of Union of 1707 united England and Scotland; Ireland was incorporated into the United Kingdom in 1801.'),
+  TF('europe','In 1848, the Frankfurt Parliament offered the crown to Friedrich Wilhelm IV, who rejected it.','In 1848, the Frankfurt Parliament offered the crown to Kaiser William I, who accepted it.','Friedrich Wilhelm IV, King of Prussia, rejected the crown offered by the Frankfurt Parliament in 1848.'),
+  TF('europe','Before unification, Italy was divided into seven states.','Before unification, Italy was a single united kingdom.','Before unification, Italy was divided into seven states; only Sardinia-Piedmont was ruled by an Italian princely house.'),
+  TF('europe','Cavour was the Chief Minister of Sardinia-Piedmont who helped unify Italy through diplomacy.','Cavour was the Chief Minister of Prussia who helped unify Germany through diplomacy.','Cavour was Chief Minister of Sardinia-Piedmont and engineered Italian unification through a diplomatic alliance with France; Bismarck led German unification.'),
+
+  /* ---------- INDIA ---------- */
+  TF('india','The Jallianwala Bagh massacre took place on 13 April 1919.','The Jallianwala Bagh massacre took place on 13 April 1920.','The Jallianwala Bagh massacre took place on 13 April 1919 in Amritsar.'),
+  TF('india','The Rowlatt Act of 1919 allowed the detention of political prisoners without trial for two years.','The Rowlatt Act of 1919 guaranteed every Indian the right to a speedy public trial.','The Rowlatt Act of 1919 allowed the government to detain political prisoners without trial for two years.'),
+  TF('india','The Non-Cooperation Movement was withdrawn after the Chauri Chaura incident of 1922.','The Non-Cooperation Movement was withdrawn after the Jallianwala Bagh massacre of 1919.','Gandhi withdrew the Non-Cooperation Movement in February 1922 after the violent Chauri Chaura incident, in which 22 policemen were killed.'),
+  TF('india','The Simon Commission had no Indian member.','The Simon Commission included two Indian members.','The Simon Commission, appointed in 1927 and arriving in India in 1928, was an all-white seven-member commission with no Indian member.'),
+  TF('india','The Lahore Congress of 1929 demanded Purna Swaraj, or complete independence.','The Lahore Congress of 1929 demanded only dominion status within the British Empire.','At the Lahore session of December 1929, presided over by Jawaharlal Nehru, the Congress formalised the demand for Purna Swaraj.'),
+  TF('india','The Salt March began at Sabarmati Ashram on 12 March 1930.','The Salt March began at Dandi on 12 March 1930.','Gandhi began the Salt March from Sabarmati Ashram on 12 March 1930 and reached Dandi on 6 April 1930.'),
+  TF('india','The Gandhi–Irwin Pact was signed in March 1931.','The Gandhi–Irwin Pact was signed in March 1930.','The Gandhi–Irwin Pact was signed on 5 March 1931; Gandhi agreed to attend the Second Round Table Conference.'),
+  TF('india','The Poona Pact of 1932 gave the Depressed Classes reserved seats in provincial and central legislative councils.','The Poona Pact of 1932 abolished all reserved seats for the Depressed Classes.','The Poona Pact (September 1932) gave the Depressed Classes reserved seats in provincial and central legislative councils, but they voted through the general electorate.'),
+  TF('india','Baba Ramchandra led the peasant movement in Awadh.','Alluri Sitaram Raju led the peasant movement in Awadh.','Baba Ramchandra led the Awadh peasant movement; Alluri Sitaram Raju led the guerrilla movement in the Gudem Hills of Andhra Pradesh.'),
+  TF('india','Mahatma Gandhi returned to India from South Africa in January 1915.','Mahatma Gandhi returned to India from South Africa in January 1920.','Gandhi returned to India from South Africa in January 1915 and went on to lead the Champaran, Kheda and Ahmedabad satyagrahas.'),
+  TF('india','The Swaraj flag designed in 1921 had a spinning wheel at its centre.','The Swaraj flag designed in 1921 had a crown at its centre.','The Swaraj flag designed by Gandhiji in 1921 was red, green and white with a spinning wheel (charkha) at the centre, representing self-help.'),
+  TF('india','The Inland Emigration Act of 1859 restricted plantation workers from leaving tea gardens without permission.','The Inland Emigration Act of 1859 gave plantation workers complete freedom to leave tea gardens whenever they wished.','The Inland Emigration Act of 1859 restricted plantation workers from leaving tea gardens without permission, which is why news of Non-Cooperation inspired many to walk out.'),
+
+  /* ---------- GLOBAL ---------- */
+  TF('global','The Silk Routes connected Asia with Europe and northern Africa.','The Silk Routes connected Australia with South America.','The Silk Routes were networks of trade and cultural exchange linking Asia with Europe and northern Africa.'),
+  TF('global','Smallpox was carried by European conquerors to the Americas, where indigenous people had no immunity.','Smallpox was unknown in Europe until European conquerors brought it back from the Americas.','Smallpox and other diseases brought by European conquerors devastated indigenous populations of the Americas, who had no immunity to them.'),
+  TF('global','Rinderpest was a cattle plague that swept through Africa in the 1890s.','Rinderpest was a mining technique introduced in Africa in the 1890s.','Rinderpest was a cattle plague that arrived in Africa in the late 1880s and killed about 90 per cent of the cattle.'),
+  TF('global','The Great Depression began in 1929.','The Great Depression began in 1939.','The Great Depression began in 1929 and lasted till the mid-1930s.'),
+  TF('global','The Bretton Woods Conference of 1944 established the IMF and the World Bank.','The Bretton Woods Conference of 1944 established the League of Nations and the United Nations.','The Bretton Woods Conference (July 1944) established the International Monetary Fund and the World Bank (IBRD).'),
+  TF('global','Indian indentured labourers were sent to plantations in the Caribbean, Mauritius and Fiji.','Indian indentured labourers were mainly sent to work in factories in Canada and Norway.','Indian indentured labourers worked on plantations and in mines in destinations such as the Caribbean, Mauritius, Fiji, Suriname and Ceylon.'),
+  TF('global','The Group of 77 was formed by developing countries to demand a New International Economic Order.','The Group of 77 was formed by the world’s richest nations to expand colonial rule.','The Group of 77 was formed by developing countries in the 1960s to demand a New International Economic Order (NIEO).'),
+  TF('global','Potatoes, maize and chillies reached Europe and Asia from the Americas after 1492.','Potatoes, maize and chillies originated in Europe and were carried to the Americas.','After Columbus’s voyage of 1492, foods from the Americas such as potatoes, maize, chillies and tomatoes spread to Europe and Asia.'),
+  TF('global','The ‘scramble for Africa’ led to the division of the continent among European powers in the late nineteenth century.','The ‘scramble for Africa’ was a peaceful movement for African unity in the late nineteenth century.','In the late nineteenth century, European powers carved up Africa among themselves in what is known as the ‘scramble for Africa’.'),
+  TF('global','Indian opium was exported mainly to China, while Indian indigo went mainly to Britain.','Indian opium was exported mainly to Britain, while Indian indigo went mainly to China.','Indian opium was exported to China, and Indian indigo was exported to Britain.'),
+  TF('global','The First World War was fought mainly in Europe between 1914 and 1918.','The First World War was fought mainly in Europe between 1939 and 1945.','The First World War was fought mainly in Europe between 1914 and 1918; the Second World War was fought between 1939 and 1945.'),
+  TF('global','Between 1929 and 1934, wheat prices in India fell by about 50 per cent.','Between 1929 and 1934, wheat prices in India doubled.','During the Great Depression, wheat prices in India fell by about 50 per cent between 1929 and 1934, deepening peasants’ debts.'),
+  TF('global','Many Indian workers migrated to Assam tea plantations, Ceylon and Burma.','Many Indian workers migrated to Europe to work in steel plants.','Indian migrants went to Assam tea plantations, Ceylon (Sri Lanka), Burma (Myanmar) and Malaya (Malaysia), as well as to plantations overseas.'),
+
+  /* ---------- INDUSTRY ---------- */
+  TF('industry','The Spinning Jenny was invented by James Hargreaves.','The Spinning Jenny was invented by James Watt.','James Hargreaves invented the Spinning Jenny in 1764; James Watt improved the steam engine.'),
+  TF('industry','Richard Arkwright created the cotton mill.','Richard Arkwright invented the Flying Shuttle.','Richard Arkwright created the cotton mill; John Kay invented the Flying Shuttle.'),
+  TF('industry','James Watt improved the steam engine and patented it in 1781.','James Watt invented the Spinning Jenny in 1781.','James Watt improved the steam engine and patented his new engine in 1781; James Hargreaves invented the Spinning Jenny.'),
+  TF('industry','The first cotton mill in Bombay was set up in 1854.','The first cotton mill in Bombay was set up in 1914.','The first cotton mill in Bombay was set up in 1854.'),
+  TF('industry','The first jute mill in Bengal was set up in 1855.','The first jute mill in Bengal was set up in 1875.','The first jute mill in Bengal was set up in 1855, a year after Bombay’s first cotton mill.'),
+  TF('industry','Proto-industrialisation refers to large-scale production before factories, carried out in the countryside.','Proto-industrialisation refers to production inside large factories using steam power.','Proto-industrialisation was a phase of large-scale production for international markets before factories, organised by merchants in the countryside.'),
+  TF('industry','Jobbers were old and trusted workers who recruited new workers from villages.','Jobbers were British officials who inspected cloth quality for the East India Company.','Jobbers were trusted workers given money to recruit new workers from villages; gomasthas were Company servants who supervised weavers.'),
+  TF('industry','Gomasthas were paid servants of the East India Company who supervised weavers.','Gomasthas were weavers who sold cloth directly in European markets.','Gomasthas were paid servants of the East India Company who supervised weavers, collected supplies and fixed prices.'),
+  TF('industry','Over 50 per cent of Bombay cotton mill workers in the early 1900s came from the nearby district of Ratnagiri.','Most Bombay cotton mill workers in the early 1900s came from England.','Over 50 per cent of workers in Bombay cotton mills in 1900 came from the nearby district of Ratnagiri.'),
+  TF('industry','During the American Civil War, raw cotton exports from India to Britain increased.','During the American Civil War, Indian weavers received plenty of raw cotton at cheap prices.','When the American Civil War cut off cotton supplies from the US, Britain turned to India; raw cotton exports rose, prices climbed and Indian weavers suffered.'),
+  TF('industry','Merchants moved to the countryside and supplied money to peasants and artisans to produce for international markets.','Proto-industrial production was controlled by trade guilds in large factory towns.','Before factories, merchants moved to the countryside, supplied money to peasants and artisans, and persuaded them to produce for international markets.'),
+  TF('industry','The first spinning and weaving mill of Madras was established in 1874.','The first spinning and weaving mill of Madras was established in 1854.','The first spinning and weaving mill of Madras was established in 1874.'),
+  TF('industry','In Victorian Britain, there was no shortage of human labour.','In Victorian Britain, industrialists faced such a severe shortage of workers that they replaced all hand labour with machines.','In Victorian Britain there was no shortage of labour; poor peasants and vagrants moved to towns looking for work, so many industrialists preferred cheap hand labour to costly machines.'),
+
+  /* ---------- PRINT ---------- */
+  TF('print','The earliest kind of print technology was developed in China, Japan and Korea.','The earliest kind of print technology was developed in Germany, France and Britain.','The earliest kind of print technology — hand printing from woodblocks — was developed in China, Japan and Korea.'),
+  TF('print','The oldest Japanese book, the Buddhist Diamond Sutra, was printed in AD 868.','The oldest Japanese book, the Gutenberg Bible, was printed in AD 868.','The Buddhist Diamond Sutra, printed in AD 868, is the oldest Japanese book; the Gutenberg Bible was printed in Europe in the 1450s.'),
+  TF('print','Gutenberg’s first major printed book was the Bible.','Gutenberg’s first major printed book was the Ninety Five Theses.','Gutenberg’s first major printed book was the Bible, of which about 180 copies were produced in three years.'),
+  TF('print','By 1448, Gutenberg had perfected his movable-type printing system.','By 1448, Gutenberg had perfected the steam-powered printing press.','By 1448, Gutenberg had perfected his system of movable metal type and the hand-operated printing press.'),
+  TF('print','Gutenberg’s first printed book took three years to produce.','Gutenberg’s first printed book took three days to produce.','About 180 copies of the Gutenberg Bible were produced in three years — fast for the time.'),
+  TF('print','Martin Luther’s Ninety Five Theses of 1517 helped spark the Protestant Reformation.','Martin Luther’s Ninety Five Theses of 1517 were written to defend the absolute authority of the Pope.','Luther’s Ninety Five Theses criticised the practices of the Catholic Church; printed copies spread quickly and helped launch the Protestant Reformation.'),
+  TF('print','Menocchio was an Italian miller tried by the Roman Catholic Inquisition for his unorthodox reading of the Bible.','Menocchio was a German printer who produced the Gutenberg Bible.','Menocchio, a sixteenth-century Italian miller, read widely and interpreted the Bible in his own way; he was tried by the Inquisition and executed.'),
+  TF('print','The Vernacular Press Act of 1878 gave the British government broad powers to censor Indian-language newspapers.','The Vernacular Press Act of 1878 guaranteed complete freedom to Indian-language newspapers.','The Vernacular Press Act of 1878 allowed the government to censor reports and editorials in the vernacular press and confiscate presses that published ‘seditious’ material.'),
+  TF('print','In 1780, James Augustus Hickey began publishing the Bengal Gazette.','In 1780, James Augustus Hickey began publishing The Times of India.','James Augustus Hickey began editing the Bengal Gazette, a weekly magazine, in 1780.'),
+  TF('print','The first Tamil book was printed at Cochin in 1579.','The first Tamil book was printed at Lisbon in 1579.','The first Tamil book was printed at Cochin in 1579 by Portuguese missionaries.'),
+  TF('print','Raja Rammohun Roy published the Sambad Kaumudi in 1821.','Raja Rammohun Roy published the Bengal Gazette in 1821.','Raja Rammohun Roy published the Sambad Kaumudi in 1821; the Bengal Gazette was published by James Augustus Hickey in 1780.'),
+  TF('print','Printers from Germany travelled to other European countries to start new presses, helping book production boom.','European printers kept their technique a strict secret, so printing remained confined to Germany.','Printers from Germany travelled to other countries in search of work and helped set up new presses, and book production across Europe boomed.'),
+  TF('print','In imperial China, textbooks for the civil service examinations were printed in vast numbers.','In imperial China, printed textbooks were banned because the state feared the spread of ideas.','China had a huge bureaucracy recruited through civil service examinations, and textbooks for these exams were printed in vast numbers under imperial sponsorship.')
+];
+/* ================= STATE & UTILITIES ================= */
+const $=id=>document.getElementById(id);
+let chosen='all', currentMode='all', list=[], idx=0, points=0, correct=0, answered=false, current=null;
+let runLog=[], runBaseline={prevBest:0,prevAttempts:0}, gateMode='first', gateReturnFocus=null;
+let playerName='', scores=[], roster=[], lastTfPattern=null, confettiRaf=0, lastRunInfo=null;
+let toastTimer=0;
+let NAME_CHAR_RE; try{NAME_CHAR_RE=new RegExp('[\\p{L}\\p{N}]','u');}catch(e){NAME_CHAR_RE=/[A-Za-z0-9]/;}
+
+const store={
+  get(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}catch(e){return fallback;}},
+  set(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}}
+};
+function loadScores(){
+  const raw=store.get('hq_scores_v1',[]);
+  if(!Array.isArray(raw)) return [];
+  return raw.filter(s=>s&&typeof s.n==='string'&&typeof s.pts==='number'&&typeof s.correct==='number'&&typeof s.total==='number'&&s.total>0).map(s=>({
+    id:String(s.id||''), n:s.n, ch:s.ch||'all', mode:s.mode||'all', pts:Math.max(0,Math.round(s.pts)), correct:Math.max(0,Math.round(s.correct)), total:Math.max(1,Math.round(s.total)), ts:Number(s.ts)||0
+  }));
+}
+function loadRoster(){
+  const raw=store.get('hq_roster_v1',[]);
+  if(!Array.isArray(raw)) return [];
+  return raw.filter(p=>p&&typeof p.n==='string').map(p=>({n:p.n,ts:Number(p.ts)||0}));
+}
+scores=loadScores(); roster=loadRoster();
+const savedName=store.get('hq_player_v1','');
+playerName=typeof savedName==='string'?cleanName(savedName):'';
+
+function cleanName(raw){return String(raw||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,20);}
+function validateName(name){
+  if(name.length<2) return 'Please enter at least 2 characters.';
+  if(!NAME_CHAR_RE.test(name)) return 'Please include at least one letter or number.';
+  return '';
+}
+function nameKey(name){return String(name||'').trim().toLowerCase();}
+function initials(name){
+  const parts=String(name||'').trim().split(/\s+/).filter(Boolean);
+  if(!parts.length) return '?';
+  if(parts.length===1) return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0]+parts[parts.length-1][0]).toUpperCase();
+}
+function esc(value){
+  return String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function icon(name,size=20){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+}
+function getChapter(id){return chapters.find(c=>c.id===id)||{id:'all',name:'All History chapters',short:'All chapters',icon:'layers',desc:'Questions mixed from every chapter in the book.'};}
+function chapterName(id){return getChapter(id).name;}
+function chapterShort(id){return getChapter(id).short;}
+function setEra(el,era){if(el) el.dataset.era=era||'all';}
+function rankTitle(pts){
+  if(pts>=1400) return 'History Legend';
+  if(pts>=900) return 'Master Archivist';
+  if(pts>=500) return 'Historian';
+  if(pts>=250) return 'Chronicler';
+  if(pts>=100) return 'Scribe';
+  return 'Apprentice';
+}
+function rng(){
+  if(window.crypto&&window.crypto.getRandomValues){const a=new Uint32Array(1);window.crypto.getRandomValues(a);return a[0]/4294967296;}
+  return Math.random();
+}
+function randInt(n){return Math.floor(rng()*n);}
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=randInt(i+1);const tmp=a[i];a[i]=a[j];a[j]=tmp;}
+  return a;
+}
+function sample(arr,n){return shuffle(arr).slice(0,Math.max(0,n));}
+function scrollTopNow(){try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}}
+function scrollToEl(el){
+  if(!el) return;
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const y=el.getBoundingClientRect().top+window.pageYOffset-84;
+  try{window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});}catch(e){window.scrollTo(0,Math.max(0,y));}
+}
+function toast(msg){
+  const t=$('toast'); if(!t) return;
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),3200);
+}
+function hideNotice(){$('notice').classList.remove('show');$('notice').textContent='';}
+function showNotice(msg){const n=$('notice');n.textContent=msg;n.innerHTML=icon('alert',16)+'<span>'+esc(msg)+'</span>';n.classList.add('show');}
+function hideAllViews(){['home','modes','quiz','result'].forEach(id=>{const el=$(id);if(el){el.classList.add('hidden');el.hidden=true;}});}
+function showScreen(id,screen){
+  hideAllViews();
+  if(screen!=='result') stopConfetti();
+  const el=$(id); el.hidden=false; el.classList.remove('hidden');
+  el.classList.remove('view-in'); void el.offsetWidth; el.classList.add('view-in');
+  document.body.dataset.screen=screen;
+  scrollTopNow();
+}
+function countQuestions(chapterId,source){
+  return source.filter(x=>chapterId==='all'||x.chapter===chapterId).length;
+}
+
+/* ================= HOME ================= */
+function renderHome(){
+  const totalQ=bank.length+tfFacts.length;
+  $('statChapters').textContent=chapters.length;
+  $('statQuestions').textContent=totalQ+'';
+  const grid=$('chapterGrid');
+  grid.innerHTML=chapters.map((c,i)=>{
+    const qCount=countQuestions(c.id,bank)+countQuestions(c.id,tfFacts);
+    return `<button class="chapter-card reveal" type="button" data-era="${c.id}" data-chapter="${c.id}" style="--d:${i*65}ms" aria-label="Choose chapter ${i+1}: ${esc(c.name)}">
+      <span class="card-top"><span class="chapter-num">Chapter ${String(i+1).padStart(2,'0')}</span><span class="chapter-icon">${icon(c.icon,27)}</span></span>
+      <span class="card-body"><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p></span>
+      <span class="card-foot"><span class="card-meta"><b>${qCount}</b> questions inside</span><span class="card-arrow">${icon('arrow-up-right',18)}</span></span>
+    </button>`;
+  }).join('')+`<button class="chapter-card all reveal" type="button" data-era="all" data-chapter="all" style="--d:${chapters.length*65}ms" aria-label="Choose all chapters for a mixed challenge">
+      <span class="all-copy"><span class="chapter-num">Full revision</span><h3>All History chapters</h3><p>One epic mixed quest — questions pulled from every chapter and every mode.</p><span class="card-meta"><b>${totalQ}</b> questions · <b>${chapters.length}</b> chapters</span></span>
+      <span class="all-side"><span class="all-orb">${icon('sparkles',30)}</span><span class="card-arrow">${icon('arrow-up-right',20)}</span></span>
+    </button>`;
+  const cards=[...grid.querySelectorAll('.chapter-card')];
+  cards.forEach(card=>card.addEventListener('click',()=>chooseChapter(card.dataset.chapter)));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>cards.forEach(card=>card.classList.add('in'))));
+}
+
+/* ================= MODES ================= */
+function modeCount(chapterId,mode){
+  if(mode==='tf') return Math.min(10,countQuestions(chapterId,tfFacts));
+  if(mode==='all'){
+    const tfPart=Math.min(3,countQuestions(chapterId,tfFacts));
+    const rest=countQuestions(chapterId,bank);
+    return tfPart+Math.min(12-tfPart,rest);
+  }
+  return Math.min(QUIZ_CAPS[mode]||99,countQuestions(chapterId,bank));
+}
+function renderModes(){
+  const ch=getChapter(chosen);
+  const head=$('arenaHead'); setEra(head,chosen);
+  $('arenaIcon').innerHTML=icon(ch.icon,29);
+  $('arenaTitle').textContent=chosen==='all'?'All History chapters':ch.name;
+  $('arenaDesc').textContent=chosen==='all'?'A full-book mixed challenge pulling from all five chapters.':ch.desc;
+  const totalAvail=countQuestions(chosen,bank)+countQuestions(chosen,tfFacts);
+  $('arenaNote').textContent=`${totalAvail} questions available`;
+  const grid=$('modeGrid');
+  grid.innerHTML=MODE_ORDER.map(id=>{
+    const m=MODES[id]; const n=modeCount(chosen,id);
+    const cls=id==='all'?'mode-card featured':(id==='tf'?'mode-card tf-card':((id==='short'||id==='match')?'mode-card half':'mode-card'));
+    const badge=id==='all'?'<span class="m-badge">'+icon('sparkles',12)+' Best start</span>':(id==='tf'?'<span class="m-badge shuffle">'+icon('shuffle',12)+' Shuffled</span>':'');
+    const meta=id==='tf'?`<b>${n}</b> questions · balanced &amp; pattern-free`:`<b>${n}</b> question${n===1?'':'s'} in this round`;
+    const art=id==='all'?`<span class="m-art" aria-hidden="true">${icon(m.icon,46)}</span>`:'';
+    return `<button class="${cls}" type="button" data-mode="${id}" data-era="${id==='tf'?'global':(id==='all'?chosen:chosen)}" aria-label="Start ${esc(m.name)}: ${n} questions">
+      <span class="m-top"><span class="mode-icon">${icon(m.icon,24)}</span>${badge}</span>
+      <h3>${esc(m.name)}</h3>
+      <p>${esc(m.desc)}</p>
+      <span class="m-foot"><span class="m-meta">${meta}</span><span class="card-arrow">${icon('arrow-up-right',18)}</span></span>
+      ${art}
+    </button>`;
+  }).join('');
+  grid.querySelectorAll('.mode-card').forEach(card=>card.addEventListener('click',()=>start(card.dataset.mode)));
+}
+function chooseChapter(id){
+  chosen=id;
+  renderModes();
+  showScreen('modes','modes');
+}
+function showModes(){
+  if(!playerName){openGate('first');return;}
+  hideNotice();
+  renderModes();
+  showScreen('modes','modes');
+}
+function showHome(scrollTarget){
+  hideNotice();
+  showScreen('home','home');
+  renderLeaderboard();
+  if(scrollTarget===true) scrollToEl($('chapters'));
+  else if(typeof scrollTarget==='string') scrollToEl($(scrollTarget));
+}
+function startQuickQuest(){
+  if(!playerName){openGate('first');return;}
+  chosen='all'; start('all');
+}
+/* ================= PLAYER & LEADERBOARD ================= */
+function registerPlayer(name){
+  const key=nameKey(name); if(!key) return;
+  const existing=roster.find(p=>nameKey(p.n)===key);
+  if(existing) existing.n=name;
+  else roster.push({n:name,ts:Date.now()});
+  store.set('hq_roster_v1',roster);
+}
+function updatePlayerUI(){
+  const display=playerName||'Guest';
+  $('headerName').textContent=display;
+  $('headerAvatar').textContent=initials(display==='Guest'?'?':display);
+  $('profileBtn').setAttribute('aria-label',playerName?`Player: ${playerName}. Switch player`:'Set player name');
+  $('profileBtn').title=playerName?`Playing as ${playerName} — switch player`:'Set player name';
+}
+function getLeaderboard(){
+  const map=new Map();
+  function ensure(name,ts){
+    const key=nameKey(name); if(!key) return null;
+    let e=map.get(key);
+    if(!e){e={key,name,pts:0,quests:0,correct:0,total:0,created:ts||0,last:ts||0};map.set(key,e);}
+    else{e.name=name;if(ts&&(!e.created||ts<e.created))e.created=ts;}
+    return e;
+  }
+  roster.forEach(p=>{const e=ensure(p.n,p.ts);if(e&&p.ts)e.created=e.created?Math.min(e.created,p.ts):p.ts;});
+  scores.forEach(s=>{
+    const e=ensure(s.n,s.ts); if(!e) return;
+    e.pts+=s.pts; e.quests++; e.correct+=s.correct; e.total+=s.total; e.last=Math.max(e.last,s.ts||0);
+  });
+  const rows=[...map.values()].map(e=>({...e,acc:e.total?e.correct/e.total:0,title:rankTitle(e.pts)}));
+  rows.sort((a,b)=>b.pts-a.pts || b.acc-a.acc || b.quests-a.quests || a.created-b.created);
+  rows.forEach((e,i)=>{e.rank=i+1;});
+  return rows;
+}
+function renderLeaderboard(){
+  const host=$('lbContent'); if(!host) return;
+  const board=getLeaderboard(); const meKey=nameKey(playerName);
+  if(!board.length){
+    host.innerHTML=`<div class="lb-empty">
+      <span class="lb-empty-icon">${icon('trophy',27)}</span>
+      <div style="flex:1;min-width:190px"><strong>The podium is waiting.</strong><p>Finish your first quest and your name will take rank #1.</p></div>
+      <button class="btn btn-primary" type="button" onclick="focusChapters()">Start a quest ${icon('arrow-right',16)}</button>
+    </div>`;
+    return;
+  }
+  const top=board.slice(0,3);
+  const podiumCls=top.length===1?' single':(top.length===2?' two':'');
+  const podium=top.map((e,i)=>{
+    const cls=['first','second','third'][i]; const me=e.key===meKey;
+    return `<div class="podium-card ${cls}${me?' me':''}">
+      <span class="podium-rank">#${e.rank}</span>
+      <span class="avatar" aria-hidden="true">${esc(initials(e.name))}</span>
+      <span class="podium-name">${esc(e.name)}${me?' <span class="me-tag">You</span>':''}</span>
+      <span class="podium-title">${esc(e.title)}</span>
+      <span class="podium-pts">${e.pts.toLocaleString('en-US')}<small>pts</small></span>
+    </div>`;
+  }).join('');
+  const rows=board.map(e=>{
+    const me=e.key===meKey; const acc=e.total?Math.round(e.acc*100)+'%':'—';
+    return `<div class="lb-row${me?' me':''}" aria-label="Rank ${e.rank}: ${esc(e.name)}, ${esc(e.title)}, ${e.pts} points, ${e.quests} quests, ${acc} accuracy">
+      <span class="lb-rank" aria-hidden="true">#${e.rank}</span>
+      <span class="lb-who"><span class="avatar" aria-hidden="true">${esc(initials(e.name))}</span><span style="min-width:0"><strong>${esc(e.name)}${me?' <span class="me-tag">You</span>':''}</strong><small>${esc(e.title)}</small></span></span>
+      <span class="lb-cell quests" aria-hidden="true"><b>${e.quests}</b></span>
+      <span class="lb-cell" aria-hidden="true"><b>${acc}</b></span>
+      <span class="lb-cell pts" aria-hidden="true"><b>${e.pts.toLocaleString('en-US')}</b></span>
+    </div>`;
+  }).join('');
+  host.innerHTML=`<div class="podium${podiumCls}" aria-label="Top three players">${podium}</div><div class="lb-list">${rows}</div>`;
+}
+function focusChapters(){
+  showScreen('home','home'); renderLeaderboard(); scrollToEl($('chapters'));
+}
+function goLeaderboard(){
+  if(document.body.dataset.screen==='quiz'){toast('Finish your quest to check the leaderboard.');return;}
+  if(!$('nameGate').hidden) return;
+  showScreen('home','home'); renderLeaderboard();
+  setTimeout(()=>scrollToEl($('leaderboardSec')),50);
+}
+
+/* ================= NAME GATE ================= */
+function openGate(mode){
+  gateMode=mode||'first'; gateReturnFocus=document.activeElement;
+  const first=gateMode==='first';
+  $('gateTitle').textContent=first?'Every legend needs a name.':'Who’s taking over the quest?';
+  $('gateCopy').textContent=first?'Enter your name to join the leaderboard, save your points and begin your History Quest.':'Switch players to keep separate scores on the leaderboard. The current player’s points are safe.';
+  $('gateSubmit').innerHTML=(first?'Enter the archive':'Save player')+' '+icon('arrow-right',17);
+  $('gateCancel').classList.toggle('hidden',first);
+  $('gateError').textContent='';
+  const input=$('playerName'); input.removeAttribute('aria-invalid'); input.value=first?'':playerName;
+  $('nameGate').hidden=false;
+  document.body.classList.add('gate-open');
+  setTimeout(()=>{const g=$('nameGate');g.scrollTop=0;try{input.focus({preventScroll:true});input.select();}catch(e){}g.scrollTop=0;},70);
+}
+function closeGate(silent){
+  $('nameGate').hidden=true; document.body.classList.remove('gate-open');
+  if(!silent&&gateReturnFocus&&typeof gateReturnFocus.focus==='function'){try{gateReturnFocus.focus({preventScroll:true});}catch(e){}}
+  gateReturnFocus=null;
+}
+function submitGate(){
+  const input=$('playerName');
+  const name=cleanName(input.value); const err=validateName(name);
+  if(err){$('gateError').textContent=err;input.setAttribute('aria-invalid','true');input.focus();return;}
+  const wasFirst=gateMode==='first';
+  playerName=name; store.set('hq_player_v1',playerName);
+  registerPlayer(playerName);
+  updatePlayerUI(); renderLeaderboard();
+  closeGate(true);
+  toast(wasFirst?`Welcome, ${playerName}! Your legend starts now.`:`Now playing as ${playerName}.`);
+}
+/* ================= TRUE/FALSE RANDOM ENGINE ================= */
+function randomTfPattern(tCount,fCount,previous){
+  const n=tCount+fCount;
+  const base=Array.from({length:n},(_,i)=>i<tCount);
+  const valid=[];
+  for(let tries=0;tries<900&&valid.length<50;tries++){
+    const arr=shuffle(base);
+    let run=1,maxRun=1,equals=0,alt=0,maxAlt=0;
+    for(let i=1;i<n;i++){
+      if(arr[i]===arr[i-1]){run++;equals++;if(run>maxRun)maxRun=run;alt=0;}
+      else{run=1;alt++;if(alt>maxAlt)maxAlt=alt;}
+    }
+    if(maxRun>2) continue;
+    if(equals<Math.min(2,Math.max(1,n-4))) continue;
+    if(maxAlt>3) continue;
+    let periodic=false;
+    for(let p=2;p<=Math.min(4,Math.floor(n/2));p++){
+      let same=true;
+      for(let i=p;i<n;i++){if(arr[i]!==arr[i-p]){same=false;break;}}
+      if(same){periodic=true;break;}
+    }
+    if(periodic) continue;
+    if(previous&&previous.length===n&&arr.every((v,i)=>v===previous[i])) continue;
+    valid.push(arr);
+  }
+  return valid.length?valid[randInt(valid.length)]:shuffle(base);
+}
+function makeTfQuestion(fact,isTrue,options){
+  return {
+    chapter:fact.chapter,t:'tf',q:isTrue?fact.t:fact.f,a:isTrue?'True':'False',e:fact.e,
+    options:options||(rng()<0.5?['True','False']:['False','True'])
+  };
+}
+function buildTfQuiz(chapterId,count,enforcePattern){
+  const pool=shuffle(tfFacts.filter(f=>chapterId==='all'||f.chapter===chapterId));
+  if(!pool.length||count<=0) return [];
+  const n=Math.min(count,pool.length);
+  if(!enforcePattern||n<4){
+    return sample(pool,n).map(fact=>makeTfQuestion(fact,rng()<0.5));
+  }
+  const tCount=Math.ceil(n/2),fCount=n-tCount;
+  const picked=sample(pool,n);
+  const trueFacts=picked.slice(0,tCount);
+  const falseFacts=picked.slice(tCount,tCount+fCount);
+  const pattern=randomTfPattern(tCount,fCount,lastTfPattern&&lastTfPattern.length===n?lastTfPattern:null);
+  if(n===10) lastTfPattern=pattern;
+  let ti=0,fi=0;
+  return pattern.map(isTrue=>makeTfQuestion(isTrue?trueFacts[ti++]:falseFacts[fi++],isTrue));
+}
+function buildMixedQuiz(chapterId){
+  const target=12;
+  const tfCount=Math.min(3,countQuestions(chapterId,tfFacts));
+  const tfPart=buildTfQuiz(chapterId,tfCount,false);
+  const restPool=bank.filter(x=>chapterId==='all'||x.chapter===chapterId);
+  const used=new Set(); const picked=[];
+  shuffle(['mcq','fill','short','match']).forEach(type=>{
+    const arr=shuffle(restPool.filter(x=>x.t===type));
+    arr.slice(0,2).forEach(q=>{
+      if(!used.has(q)&&picked.length<target-tfPart.length){used.add(q);picked.push(q);}
+    });
+  });
+  const leftover=shuffle(restPool.filter(x=>!used.has(x)));
+  leftover.slice(0,Math.max(0,target-tfPart.length-picked.length)).forEach(q=>picked.push(q));
+  return shuffle([...picked,...tfPart]);
+}
+function buildQuiz(chapterId,mode){
+  if(mode==='tf') return buildTfQuiz(chapterId,Math.min(10,countQuestions(chapterId,tfFacts)),true);
+  if(mode==='all') return buildMixedQuiz(chapterId);
+  const pool=shuffle(bank.filter(x=>(chapterId==='all'||x.chapter===chapterId)&&x.t===mode));
+  return pool.slice(0,QUIZ_CAPS[mode]||pool.length);
+}
+
+/* ================= QUIZ FLOW ================= */
+const KINDS={
+  mcq:{label:'Multiple choice',icon:'bulb',sub:'Choose the one correct option.'},
+  tf:{label:'True or false',icon:'scale',sub:'Fact or myth? Make the call — facts and sides are shuffled every round.'},
+  fill:{label:'Fill in the blank',icon:'pen',sub:'Type the missing word, name or number.'},
+  short:{label:'Short answer',icon:'chat',sub:'Answer in your own words — the key idea earns the point.'},
+  match:{label:'Match-up',icon:'link',sub:'Pick the correct match for every item on the left.'}
+};
+function updateScoreDisplay(bump){
+  $('score').textContent=points;
+  const chip=$('scoreChip');
+  chip.classList.remove('bump');
+  if(bump){void chip.offsetWidth;chip.classList.add('bump');}
+}
+function start(mode){
+  if(!playerName){openGate('first');return;}
+  currentMode=mode;
+  list=buildQuiz(chosen,mode);
+  if(!list.length){toast('No questions are available for this round.');return;}
+  idx=0;points=0;correct=0;answered=false;current=null;runLog=[];lastRunInfo=null;
+  const meKey=nameKey(playerName);
+  const prevRuns=scores.filter(s=>nameKey(s.n)===meKey&&s.ch===chosen&&s.mode===mode);
+  runBaseline={prevBest:prevRuns.reduce((m,s)=>Math.max(m,Math.round(s.correct/s.total*100)),0),prevAttempts:prevRuns.length};
+  stopConfetti(); hideNotice(); updateScoreDisplay(false);
+  showScreen('quiz','quiz');
+  renderQuestion();
+}
+function exitQuiz(){
+  showModes();
+  if(points>0) toast('Quest left — finish a full round to bank your points.');
+}
+function setPrimary(state){
+  const b=$('check');
+  b.classList.remove('btn-primary','btn-next');
+  if(state==='check'){b.classList.add('btn-primary');b.innerHTML='Check answer '+icon('arrow-right',17);}
+  else if(state==='next'){b.classList.add('btn-next');b.innerHTML='Next question '+icon('arrow-right',17);}
+  else {b.classList.add('btn-next');b.innerHTML='See results '+icon('arrow-right',17);}
+}
+function setKbdHint(type){
+  const h=$('kbdHint');
+  if(type==='mcq') h.innerHTML='<kbd>A</kbd>–<kbd>D</kbd> choose <span>·</span> <kbd>Enter</kbd> check';
+  else if(type==='tf') h.innerHTML='<kbd>T</kbd> true <span>·</span> <kbd>F</kbd> false <span>·</span> <kbd>Enter</kbd> check';
+  else if(type==='fill') h.innerHTML='<kbd>Enter</kbd> check';
+  else if(type==='short') h.innerHTML='<kbd>Ctrl</kbd>+<kbd>Enter</kbd> check';
+  else h.innerHTML='<kbd>Tab</kbd> move between pairs <span>·</span> <kbd>Enter</kbd> on Check';
+}
+function renderQuestion(){
+  current=list[idx]; answered=false; hideNotice();
+  const era=chosen==='all'?(current.chapter||'all'):chosen;
+  setEra($('quiz'),era); setEra($('quizCard'),era);
+  const fb=$('feedback'); fb.className='feedback'; fb.innerHTML='';
+  const k=KINDS[current.t];
+  $('kind').innerHTML=icon(k.icon,14)+'<span>'+esc(k.label)+'</span>';
+  $('question').textContent=current.q;
+  $('qSub').textContent=k.sub;
+  $('counter').innerHTML=`Question <b>${idx+1}</b> / ${list.length}`;
+  const startPct=Math.round(idx/list.length*100);
+  $('bar').style.width=startPct+'%';
+  $('progressTrack').setAttribute('aria-valuenow',String(startPct));
+  const chapterForIcon=(current.chapter&&getChapter(current.chapter).icon)||(chosen!=='all'?getChapter(chosen).icon:'layers');
+  $('quizCrumb').innerHTML=icon(chapterForIcon,15)+`<b>${esc(chapterName(chosen))}</b><i></i><span>${esc(MODES[currentMode].name)}</span>`;
+  setPrimary('check'); setKbdHint(current.t);
+  const area=$('area'); area.innerHTML='';
+  if(current.t==='mcq') renderMcq(area);
+  else if(current.t==='tf') renderTf(area);
+  else if(current.t==='fill'||current.t==='short') renderTyped(area,current.t);
+  else if(current.t==='match') renderMatch(area);
+  try{$('question').focus({preventScroll:true});}catch(e){}
+}
+function renderMcq(area){
+  const wrap=document.createElement('div'); wrap.className='answers';
+  shuffle(current.o).forEach((v,i)=>{
+    const b=document.createElement('button'); b.type='button'; b.className='choice'; b.dataset.value=v; b.setAttribute('aria-pressed','false');
+    const key=String.fromCharCode(65+i);
+    b.innerHTML=`<span class="opt-key" aria-hidden="true">${key}</span><span class="opt-text">${esc(v)}</span><span class="opt-mark" aria-hidden="true">${icon('check-circle',22)}</span>`;
+    b.addEventListener('click',()=>selectChoice(b));
+    wrap.appendChild(b);
+  });
+  area.appendChild(wrap);
+}
+function renderTf(area){
+  const wrap=document.createElement('div'); wrap.className='answers tf-grid';
+  const opts=current.options||(rng()<0.5?['True','False']:['False','True']);
+  opts.forEach(v=>{
+    const isTrue=v==='True';
+    const b=document.createElement('button'); b.type='button'; b.className='tf-btn'; b.dataset.value=v; b.setAttribute('aria-pressed','false');
+    b.innerHTML=`<span class="tf-left"><span class="tf-icon" aria-hidden="true">${icon(isTrue?'check':'x',24)}</span><span class="tf-label"><span class="tf-word">${isTrue?'True':'False'}</span><span class="tf-hint">${isTrue?'Fact':'Myth'}</span></span></span><span class="tf-key" aria-hidden="true">${isTrue?'T':'F'}</span><span class="tf-mark" aria-hidden="true">${icon('check-circle',24)}</span>`;
+    b.addEventListener('click',()=>selectChoice(b));
+    wrap.appendChild(b);
+  });
+  area.appendChild(wrap);
+}
+function renderTyped(area,type){
+  const isShort=type==='short';
+  const wrap=document.createElement('div'); wrap.className='fields';
+  const field=document.createElement(isShort?'textarea':'input');
+  if(!isShort) field.type='text';
+  field.id='typed'; field.className=isShort?'field-area':'field-input';
+  field.placeholder=isShort?'Write your answer in a sentence…':'Type your answer here…';
+  field.setAttribute('aria-label','Your answer');
+  field.autocomplete='off'; field.spellcheck=isShort;
+  if(isShort) field.rows=4;
+  field.addEventListener('input',hideNotice);
+  wrap.appendChild(field);
+  const note=document.createElement('div'); note.className='field-note';
+  note.innerHTML=icon('bulb',14)+`<span>${isShort?'Aim for the key idea — small spelling slips are forgiven.':'Spelling is flexible, but the answer must match the fact.'}</span>`;
+  wrap.appendChild(note);
+  area.appendChild(wrap);
+}
+function renderMatch(area){
+  const wrap=document.createElement('div'); wrap.className='match-grid';
+  const right=shuffle(current.pairs.map(p=>p[1]));
+  current.pairs.forEach((pair,i)=>{
+    const card=document.createElement('div'); card.className='match-card';
+    const id='match-'+i, letter=String.fromCharCode(65+i);
+    card.innerHTML=`<label for="${id}"><span>${letter}</span>${esc(pair[0])}</label><div class="select-wrap"><select id="${id}" data-left="${esc(pair[0])}" aria-label="${esc(pair[0])}"><option value="">Choose match…</option>${right.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select></div>`;
+    const sel=card.querySelector('select'); sel.addEventListener('change',hideNotice);
+    wrap.appendChild(card);
+  });
+  area.appendChild(wrap);
+}
+function selectChoice(btn){
+  if(answered) return;
+  const wrap=btn.closest('.answers'); if(!wrap) return;
+  wrap.querySelectorAll('.choice,.tf-btn').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false');});
+  btn.classList.add('selected'); btn.setAttribute('aria-pressed','true');
+  hideNotice();
+}
+function norm(s){return String(s).toLowerCase().replace(/[.,!?'’"“”\-–—:;()]/g,'').replace(/\s+/g,' ').trim();}
+function fillMatches(value,keys){
+  const nv=norm(value); if(!nv) return false; const tokens=nv.split(' ');
+  return keys.map(norm).some(nk=>{
+    if(!nk) return false;
+    if(nv===nk||tokens.includes(nk)) return true;
+    if(nk.includes(' ')&&nv.includes(nk)) return true;
+    if(/\d/.test(nk)&&tokens.some(tok=>tok.replace(/s$/,'')===nk)) return true;
+    return false;
+  });
+}
+function canonicalAnswer(q){return Array.isArray(q.a)?q.a[0]:q.a;}
+function primaryAction(){if(!current) return;if(answered) nextQuestion();else checkAnswer();}
+function checkAnswer(){
+  if(answered||!current) return;
+  hideNotice();
+  let ok=false,yourAnswer='',rightCount=0,totalPairs=0;
+  if(current.t==='mcq'||current.t==='tf'){
+    const sel=$('area').querySelector('.selected');
+    if(!sel){showNotice(current.t==='tf'?'Pick True or False before checking.':'Choose an answer before checking.');return;}
+    ok=sel.dataset.value===current.a; yourAnswer=sel.dataset.value;
+    $('area').querySelectorAll('.choice,.tf-btn').forEach(b=>{
+      const val=b.dataset.value; const isTf=b.classList.contains('tf-btn'); const mark=b.querySelector('.tf-mark');
+      if(val===current.a){
+        b.classList.add('correct'); if(isTf&&mark) mark.innerHTML=icon('check-circle',24);
+      } else if(b===sel){
+        b.classList.add('wrong'); if(isTf&&mark) mark.innerHTML=icon('x-circle',24);
+      } else if(isTf){
+        b.classList.add('eliminated');
+      }
+      b.disabled=true;
+    });
+  } else if(current.t==='fill'||current.t==='short'){
+    const field=$('typed'); const val=field.value;
+    if(!val.trim()){showNotice(current.t==='fill'?'Type your answer first.':'Write a short answer first.');try{field.focus();}catch(e){}return;}
+    yourAnswer=val.trim();
+    const keys=Array.isArray(current.a)?current.a:[current.a];
+    if(current.t==='fill') ok=fillMatches(yourAnswer,keys);
+    else {const nv=norm(yourAnswer); ok=keys.some(k=>nv.includes(norm(k)));}
+    field.disabled=true;
+  } else if(current.t==='match'){
+    const selects=[...$('area').querySelectorAll('select')];
+    if(selects.some(s=>!s.value)){showNotice('Match every pair before checking.');return;}
+    totalPairs=selects.length; rightCount=0;
+    selects.forEach(s=>{
+      const pair=current.pairs.find(p=>p[0]===s.dataset.left);
+      const isRight=!!pair&&s.value===pair[1]; if(isRight)rightCount++;
+      const card=s.closest('.match-card'); if(card) card.classList.add(isRight?'correct':'wrong');
+      s.disabled=true;
+    });
+    ok=rightCount===totalPairs; yourAnswer=`${rightCount} of ${totalPairs} pairs matched`;
+  }
+  answered=true;
+  if(ok){points+=10;correct++;updateScoreDisplay(true);}
+  runLog.push({q:current.q,type:current.t,ok,answer:(current.t==='short'||current.t==='match')?null:canonicalAnswer(current),yours:yourAnswer,e:current.e});
+  const good=['Correct! +10 points','Bullseye! +10 points','Sharp thinking! +10 points','Exactly right! +10 points'];
+  const bad=['Not quite — no points this time.','So close — no points this time.','Not this one — no points this time.'];
+  const title=ok?good[randInt(good.length)]:bad[randInt(bad.length)];
+  let extra='';
+  if(!ok&&(current.t==='mcq'||current.t==='tf'||current.t==='fill')) extra=`<span class="fb-answer">Correct answer: <b>${esc(canonicalAnswer(current))}</b></span>`;
+  if(!ok&&current.t==='match') extra=`<span class="fb-answer">You matched <b>${rightCount} of ${totalPairs}</b> pairs. Read the full match below.</span>`;
+  const fb=$('feedback');
+  fb.className='feedback show '+(ok?'good':'bad');
+  fb.innerHTML=`<span class="fb-icon" aria-hidden="true">${icon(ok?'check':'x',17)}</span><p class="fb-title">${esc(title)}</p><p class="fb-body">${esc(current.e)}</p>${extra}`;
+  const pct=Math.round((idx+1)/list.length*100);
+  $('bar').style.width=pct+'%'; $('progressTrack').setAttribute('aria-valuenow',String(pct));
+  setPrimary(idx===list.length-1?'finish':'next');
+  try{$('check').focus({preventScroll:true});}catch(e){}
+}
+function nextQuestion(){
+  if(!answered) return;
+  if(idx+1>=list.length){finishQuiz();return;}
+  idx++; renderQuestion();
+}
+/* ================= RESULTS ================= */
+function recordScore(){
+  const entry={id:Date.now().toString(36)+'-'+randInt(1e6).toString(36),n:playerName,ch:chosen,mode:currentMode,pts:points,correct,total:list.length,ts:Date.now()};
+  scores.push(entry);
+  const saved=store.set('hq_scores_v1',scores);
+  registerPlayer(playerName);
+  const board=getLeaderboard(); const mine=board.find(e=>e.key===nameKey(playerName));
+  const pct=Math.round((correct/list.length)*100);
+  return {entry,pct,prevBest:runBaseline.prevBest,isBest:pct>runBaseline.prevBest,rank:mine?mine.rank:null,playerTotal:mine?mine.pts:points,boardSize:board.length,saved};
+}
+function finishQuiz(){
+  if(!list.length||!runLog.length) return;
+  const info=recordScore(); lastRunInfo=info;
+  const pct=info.pct;
+  let title;
+  if(pct===100) title='Flawless victory.';
+  else if(pct>=80) title='History is your playground.';
+  else if(pct>=60) title='A solid step into the past.';
+  else if(pct>=40) title='The story is taking shape.';
+  else title='Every historian starts somewhere.';
+  const resEra=chosen==='all'?'all':chosen;
+  setEra($('result'),resEra); setEra($('resultCard'),resEra);
+  $('resultKicker').textContent=(pct===100?'Perfect run · ':'Quest complete · ')+MODES[currentMode].name+' · '+chapterShort(chosen);
+  $('resultTitle').textContent=title;
+  $('resultSub').textContent=points>0
+    ?`${correct} of ${list.length} correct. ${points} points just landed on ${playerName}’s leaderboard total.`
+    :`${correct} of ${list.length} correct. No points this round — shake it off and try again.`;
+  let tags=`<span class="result-tag">${icon('trophy',14)}#${info.rank} of ${info.boardSize} on the leaderboard</span>`;
+  if(info.isBest) tags+=`<span class="result-tag best">${icon('sparkles',14)}New personal best</span>`;
+  tags+=`<span class="result-tag">${icon('star',14)}${info.playerTotal} total pts</span>`;
+  $('resultTags').innerHTML=tags;
+  $('statCorrect').innerHTML=`${correct} <small>/ ${list.length}</small>`;
+  $('statPoints').innerHTML=`${points} <small>pts</small>`;
+  $('statRank').innerHTML=`#${info.rank} <small>of ${info.boardSize}</small>`;
+  $('resultPct').textContent=pct+'%';
+  const ring=$('scoreRingFill'); const C=2*Math.PI*54;
+  ring.style.transition='none'; ring.style.strokeDashoffset=String(C); void ring.getBoundingClientRect();
+  requestAnimationFrame(()=>{ring.style.transition='';ring.style.strokeDashoffset=String(C*(1-pct/100));});
+  const missed=runLog.filter(x=>!x.ok);
+  const box=$('reviewBox'); box.open=false;
+  if(missed.length){
+    box.classList.remove('hidden');
+    $('reviewTitle').textContent=`Review the misses (${missed.length})`;
+    $('reviewList').innerHTML=missed.map(item=>{
+      const lines=[];
+      if(item.yours) lines.push(`<span><b>You:</b> ${esc(item.yours)}</span>`);
+      if(item.answer) lines.push(`<span><em>Answer:</em> ${esc(item.answer)}</span>`);
+      return `<div class="review-item"><p class="ri-q">${esc(item.q)}</p>${lines.length?`<div class="ri-a">${lines.join('')}</div>`:''}<p class="ri-e">${esc(item.e)}</p></div>`;
+    }).join('');
+  } else {
+    box.classList.add('hidden'); $('reviewList').innerHTML='';
+  }
+  $('resultFoot').innerHTML=`${icon('user',15)}<span>${info.saved?`Saved to the local leaderboard as <b>${esc(playerName)}</b>.`:'Storage is blocked in this browser, so this score will only last for this session.'}</span>`;
+  stopConfetti();
+  showScreen('result','result');
+  renderLeaderboard();
+  if(pct>=80) celebrate(pct===100?1.35:1);
+  try{$('resultTitle').focus({preventScroll:true});}catch(e){}
+}
+
+/* ================= CONFETTI ================= */
+function stopConfetti(){
+  if(confettiRaf){cancelAnimationFrame(confettiRaf);confettiRaf=0;}
+  const c=$('confetti'); if(!c) return;
+  const ctx=c.getContext('2d'); if(!ctx) return;
+  ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,c.width,c.height); ctx.restore();
+}
+function celebrate(strength){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c=$('confetti'); const ctx=c.getContext('2d'); if(!ctx) return;
+  stopConfetti();
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  c.width=Math.floor(window.innerWidth*dpr); c.height=Math.floor(window.innerHeight*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const colors=['#f4c66a','#63e6d6','#b9a2ff','#ff8b76','#f6f1e7','#5fe3a4'];
+  const parts=[];
+  const cannons=Math.round(112*strength);
+  for(let i=0;i<cannons;i++){
+    const fromLeft=i%2===0;
+    parts.push({
+      x:fromLeft?window.innerWidth*.12:window.innerWidth*.88,y:window.innerHeight*.62+rng()*30,
+      vx:(fromLeft?1:-1)*(2.4+rng()*7.8)*strength,vy:-(6.4+rng()*8.8)*Math.max(1,strength*.86),
+      g:0.24+rng()*0.14,w:5+rng()*6,h:8+rng()*7,rot:rng()*Math.PI*2,vr:(rng()-.5)*0.34,
+      color:colors[i%colors.length],shape:rng()<0.28?'circle':'rect',life:1,decay:0.0058+rng()*0.0042,
+      sway:rng()*Math.PI*2,swaySpeed:0.03+rng()*0.04
+    });
+  }
+  const rain=Math.round(34*strength);
+  for(let i=0;i<rain;i++){
+    parts.push({
+      x:rng()*window.innerWidth,y:-20-rng()*window.innerHeight*.35,vx:(rng()-.5)*2,vy:2+rng()*4.2,g:0.055,
+      w:5+rng()*5,h:8+rng()*6,rot:rng()*Math.PI*2,vr:(rng()-.5)*0.22,color:colors[i%colors.length],
+      shape:rng()<0.3?'circle':'rect',life:1,decay:0.004+rng()*0.003,sway:rng()*Math.PI*2,swaySpeed:0.03+rng()*0.03
+    });
+  }
+  const start=performance.now();
+  function frame(now){
+    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+    let alive=false;
+    parts.forEach(p=>{
+      p.vy+=p.g; p.vx*=0.992; p.sway+=p.swaySpeed;
+      p.x+=p.vx+Math.sin(p.sway)*0.55; p.y+=p.vy; p.rot+=p.vr; p.life-=p.decay;
+      if(p.life>0&&p.y<window.innerHeight+40){
+        alive=true; ctx.save(); ctx.globalAlpha=Math.max(0,Math.min(1,p.life*1.55)); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.color;
+        if(p.shape==='circle'){ctx.beginPath();ctx.arc(0,0,p.w/2,0,Math.PI*2);ctx.fill();}
+        else{ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);}
+        ctx.restore();
+      }
+    });
+    if(alive&&now-start<5200){confettiRaf=requestAnimationFrame(frame);}
+    else{ctx.clearRect(0,0,window.innerWidth,window.innerHeight);confettiRaf=0;}
+  }
+  confettiRaf=requestAnimationFrame(frame);
+}
+
+/* ================= KEYBOARD & POINTER ================= */
+document.addEventListener('keydown',e=>{
+  const gate=$('nameGate');
+  if(gate&&!gate.hidden){
+    if(e.key==='Escape'){if(gateMode==='switch'){e.preventDefault();closeGate(false);}return;}
+    if(e.key==='Tab'){
+      const focusables=[...gate.querySelectorAll('input,button')].filter(el=>!el.disabled&&!el.classList.contains('hidden')&&el.offsetParent!==null);
+      if(!focusables.length) return;
+      const first=focusables[0],last=focusables[focusables.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+    return;
+  }
+  if($('quiz').classList.contains('hidden')||!current) return;
+  const t=e.target||document.body; const tag=(t.tagName||'').toUpperCase();
+  const typing=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||!!t.isContentEditable;
+  const isButton=tag==='BUTTON'||tag==='A';
+  if(e.key==='Enter'){
+    if(tag==='BUTTON'&&t.id==='check') return;
+    if(answered){
+      if(isButton) return;
+      if(tag==='TEXTAREA'&&!(e.ctrlKey||e.metaKey)) return;
+      e.preventDefault(); primaryAction(); return;
+    }
+    if(current.t==='mcq'||current.t==='tf'){
+      if(isButton&&t.classList&&(t.classList.contains('choice')||t.classList.contains('tf-btn'))){
+        if(t.classList.contains('selected')){e.preventDefault();primaryAction();}
+        return;
+      }
+      if(isButton) return;
+      e.preventDefault(); primaryAction(); return;
+    }
+    if(current.t==='fill'&&tag==='INPUT'){e.preventDefault();primaryAction();return;}
+    if(current.t==='short'&&tag==='TEXTAREA'&&(e.ctrlKey||e.metaKey)){e.preventDefault();primaryAction();return;}
+    if(current.t==='match'&&tag==='SELECT') return;
+    if(!typing&&!isButton){e.preventDefault();primaryAction();}
+    return;
+  }
+  if(answered||typing||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(current.t==='tf'){
+    const k=e.key.toLowerCase();
+    if(k==='t'||k==='f'){
+      const val=k==='t'?'True':'False';
+      const btn=[...$('area').querySelectorAll('.tf-btn')].find(b=>b.dataset.value===val);
+      if(btn){e.preventDefault();selectChoice(btn);} return;
+    }
+    if(e.key==='1'||e.key==='2'){
+      const btns=[...$('area').querySelectorAll('.tf-btn')]; const b=btns[Number(e.key)-1];
+      if(b){e.preventDefault();selectChoice(b);} return;
+    }
+  } else if(current.t==='mcq'){
+    const btns=[...$('area').querySelectorAll('.choice')];
+    const k=e.key.toLowerCase(); let i=-1;
+    if(k>='a'&&k<='d') i=k.charCodeAt(0)-97; else if(k>='1'&&k<='4') i=Number(k)-1;
+    if(i>=0&&btns[i]){e.preventDefault();selectChoice(btns[i]);}
+  }
+});
+document.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||!e.target||!e.target.closest) return;
+  const card=e.target.closest('.chapter-card,.mode-card'); if(!card) return;
+  const r=card.getBoundingClientRect(); if(!r.width||!r.height) return;
+  card.style.setProperty('--mx',(((e.clientX-r.left)/r.width)*100).toFixed(1)+'%');
+  card.style.setProperty('--my',(((e.clientY-r.top)/r.height)*100).toFixed(1)+'%');
+});
+
+/* ================= EVENTS & INIT ================= */
+function bindEvents(){
+  $('brandBtn').addEventListener('click',()=>{
+    if(!$('quiz').classList.contains('hidden')){
+      const leave=window.confirm('Leave this quest? Points from an unfinished round will not be saved.');
+      if(!leave) return;
+    }
+    stopConfetti(); hideNotice(); showHome(false);
+  });
+  $('lbBtn').addEventListener('click',goLeaderboard);
+  $('profileBtn').addEventListener('click',()=>openGate('switch'));
+  $('changePlayerBtn').addEventListener('click',()=>openGate('switch'));
+  $('chooseEraBtn').addEventListener('click',()=>scrollToEl($('chapters')));
+  $('quickPlay').addEventListener('click',startQuickQuest);
+  $('orbBtn').addEventListener('click',startQuickQuest);
+  $('nameForm').addEventListener('submit',e=>{e.preventDefault();submitGate();});
+  $('gateCancel').addEventListener('click',()=>closeGate(false));
+  $('gateBackdrop').addEventListener('click',()=>{if(gateMode==='switch') closeGate(false);});
+  $('playerName').addEventListener('input',()=>{
+    if($('gateError').textContent){$('gateError').textContent='';$('playerName').removeAttribute('aria-invalid');}
+  });
+  $('retryBtn').addEventListener('click',()=>start(currentMode));
+  $('resultModesBtn').addEventListener('click',showModes);
+}
+function init(){
+  renderHome();
+  if(playerName&&!roster.some(p=>nameKey(p.n)===nameKey(playerName))) registerPlayer(playerName);
+  updatePlayerUI();
+  renderLeaderboard();
+  bindEvents();
+  document.body.dataset.screen='home';
+  if(!playerName) openGate('first');
+}
+init();
+</script>
+</body>
+</html>
