@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b14">
 <title>History Quest — CBSE Class 10</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f4c66a'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%231a1206' stroke-width='5'/%3E%3Cpath d='m40 24-5 11-11 5 5-11 11-5Z' fill='%231a1206'/%3E%3C/svg%3E">
-<meta name="description" content="History Quest: a vibrant CBSE Class 10 history quiz with five chapters, six game modes and a truly shuffled True/False arena.">
+<meta name="description" content="History Quest: a vibrant CBSE Class 10 history quiz with four chapters, six game modes and a truly shuffled True/False arena.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,500;1,9..144,600;1,9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -122,7 +122,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 [data-era="europe"]{--era:#f4c66a;--era-rgb:244,198,106}
 [data-era="india"]{--era:#ff9d5c;--era-rgb:255,157,92}
 [data-era="global"]{--era:#63e6d6;--era-rgb:99,230,214}
-[data-era="industry"]{--era:#8cb7ff;--era-rgb:140,183,255}
 [data-era="print"]{--era:#b9a2ff;--era-rgb:185,162,255}
 [data-era="all"]{--era:#f8e4b3;--era-rgb:248,228,179}
 .chapter-card:nth-child(1),.chapter-card:nth-child(2){grid-column:span 6;min-height:282px}
@@ -627,7 +626,6 @@ body.gate-open{overflow:hidden}
     <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 9 12 4l9 5M4 10h16M6 10v7M10 10v7M14 10v7M18 10v7M3 20h18"/></symbol>
     <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5M6 6l3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z"/></symbol>
-    <symbol id="i-industry" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V7l6 3v11H3Z"/><path d="M7 17h2M12 17h2M17 17h1"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6Zm0 0v14.5"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
     <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-2.5 6a2.8 2.8 0 0 0 5 0L5 7ZM19 7l-2.5 6a2.8 2.8 0 0 0 5 0L19 7Z"/></symbol>
@@ -666,13 +664,13 @@ body.gate-open{overflow:hidden}
         <div class="hero-copy-wrap">
           <span class="hero-eyebrow"><i></i>CBSE Class 10 · History</span>
           <h1 id="heroTitle">Make history <em>your game.</em></h1>
-          <p class="hero-copy">Five chapters. Six ways to play. One leaderboard. <strong>History Quest</strong> turns your revision into a fast, addictive arena — with every true/false answer shuffled so no two rounds ever feel the same.</p>
+          <p class="hero-copy">Four chapters. Six ways to play. One leaderboard. <strong>History Quest</strong> turns your revision into a fast, addictive arena — with every true/false answer shuffled so no two rounds ever feel the same.</p>
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" id="chooseEraBtn">Choose your era <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-down"></use></svg></button>
             <button class="btn btn-ghost" type="button" id="quickPlay"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-shuffle"></use></svg>Surprise quest</button>
           </div>
           <div class="hero-stats" aria-label="Quiz facts">
-            <div class="stat"><strong id="statChapters">5</strong><span>Chapters</span></div>
+            <div class="stat"><strong id="statChapters">4</strong><span>Chapters</span></div>
             <div class="stat"><strong id="statQuestions">0</strong><span>Questions inside</span></div>
             <div class="stat"><strong>6</strong><span>Ways to play</span></div>
           </div>
@@ -685,7 +683,7 @@ body.gate-open{overflow:hidden}
             <span class="ring ring-inner" aria-hidden="true"></span>
             <span class="year-chip yr-1" style="--c:#f4c66a"><i></i>1789</span>
             <span class="year-chip yr-2" style="--c:#b9a2ff"><i></i>1517</span>
-            <span class="year-chip yr-3" style="--c:#8cb7ff"><i></i>1854</span>
+            <span class="year-chip yr-3" style="--c:#f4c66a"><i></i>1871</span>
             <span class="year-chip yr-4" style="--c:#ff9d5c"><i></i>1919</span>
             <span class="year-chip yr-5" style="--c:#ff9d5c"><i></i>1930</span>
             <span class="year-chip yr-6" style="--c:#63e6d6"><i></i>1944</span>
@@ -705,7 +703,7 @@ body.gate-open{overflow:hidden}
         <div class="ticker-group">
           <span class="ticker-item"><b>1789</b> French Revolution begins <i></i></span>
           <span class="ticker-item"><b>1517</b> Ninety-Five Theses <i></i></span>
-          <span class="ticker-item"><b>1854</b> Bombay's first cotton mill <i></i></span>
+          <span class="ticker-item"><b>1871</b> German Empire proclaimed <i></i></span>
           <span class="ticker-item"><b>1919</b> Jallianwala Bagh <i></i></span>
           <span class="ticker-item"><b>1930</b> Dandi March <i></i></span>
           <span class="ticker-item"><b>1944</b> Bretton Woods <i></i></span>
@@ -716,7 +714,7 @@ body.gate-open{overflow:hidden}
         <div class="ticker-group">
           <span class="ticker-item"><b>1789</b> French Revolution begins <i></i></span>
           <span class="ticker-item"><b>1517</b> Ninety-Five Theses <i></i></span>
-          <span class="ticker-item"><b>1854</b> Bombay's first cotton mill <i></i></span>
+          <span class="ticker-item"><b>1871</b> German Empire proclaimed <i></i></span>
           <span class="ticker-item"><b>1919</b> Jallianwala Bagh <i></i></span>
           <span class="ticker-item"><b>1930</b> Dandi March <i></i></span>
           <span class="ticker-item"><b>1944</b> Bretton Woods <i></i></span>
@@ -734,7 +732,7 @@ body.gate-open{overflow:hidden}
             <span class="kicker">01 — Pick your era</span>
             <h2 id="chaptersTitle">Where do we travel first?</h2>
           </div>
-          <p>Choose one chapter for a focused mission, or take on all five in a single mixed quest.</p>
+          <p>Choose one chapter for a focused mission, or take on all four in a single mixed quest.</p>
         </div>
         <div class="chapter-grid" id="chapterGrid"></div>
       </section>
@@ -887,7 +885,6 @@ const chapters=[
   {id:'europe',name:'The Rise of Nationalism in Europe',short:'Nationalism in Europe',icon:'landmark',desc:'French Revolution, Germany, Italy and the idea of the nation-state.'},
   {id:'india',name:'Nationalism in India',short:'Nationalism in India',icon:'wheel',desc:'Satyagraha, Non-Cooperation, Civil Disobedience and the Salt March.'},
   {id:'global',name:'The Making of a Global World',short:'A Global World',icon:'globe',desc:'Trade routes, migration, indentured labour and the Great Depression.'},
-  {id:'industry',name:'The Age of Industrialisation',short:'Industrialisation',icon:'industry',desc:'Factories, workers, weavers and the rise of industrial cities.'},
   {id:'print',name:'Print Culture and the Modern World',short:'Print Culture',icon:'book',desc:'From woodblocks and Gutenberg to newspapers and the Vernacular Press Act.'}
 ];
 const MODES={
@@ -963,26 +960,6 @@ const bank=[
   Q('global','match','Match the term with its meaning.',null,'Rinderpest—cattle plague; Indentured labour—contract labour; Silk Routes—trade networks; Great Depression—world economic crisis.',null,[['Rinderpest','Cattle plague'],['Indentured labour','Contract labour'],['Silk Routes','Trade networks'],['Great Depression','World economic crisis']]),
   Q('global','match','Match each place or group with its description.',null,'Caribbean, Mauritius and Fiji—destinations of Indian indentured labour; Group of 77—demanded a New International Economic Order; Bretton Woods—birthplace of the IMF and World Bank; Americas—source of potatoes and maize for Europe.',null,[['Caribbean, Mauritius, Fiji','Destinations of Indian indentured labour'],['Group of 77','Demanded a New International Economic Order'],['Bretton Woods','Birthplace of the IMF and World Bank'],['Americas','Source of potatoes and maize for Europe']]),
 
-  /* ---------- INDUSTRY ---------- */
-  Q('industry','mcq','Who invented the Spinning Jenny?','James Hargreaves','James Hargreaves invented the Spinning Jenny in 1764.',['James Watt','James Hargreaves','Richard Arkwright','John Kay']),
-  Q('industry','mcq','Who invented the Flying Shuttle?','John Kay','John Kay invented the Flying Shuttle, which speeded up weaving.',['John Kay','James Hargreaves','Richard Arkwright','Matthew Boulton']),
-  Q('industry','mcq','Where was the first jute mill in India set up?','Bengal','The first jute mill in India was set up in Bengal in 1855.',['Bombay','Bengal','Madras','Kanpur']),
-  Q('industry','mcq','What were the paid servants of the East India Company who supervised weavers called?','Gomasthas','Gomasthas were paid servants of the Company who supervised weavers, collected supplies and fixed prices.',['Jobbers','Gomasthas','Chapmen','Guilds']),
-  Q('industry','mcq','Which city got its first spinning and weaving mill in 1874?','Madras','The first spinning and weaving mill of Madras began production in 1874.',['Bombay','Calcutta','Madras','Ahmedabad']),
-  Q('industry','mcq','In the early 1900s, over 50% of Bombay cotton mill workers came from which nearby district?','Ratnagiri','Over 50% of workers in Bombay cotton mills in 1900 came from the nearby district of Ratnagiri.',['Ratnagiri','Thane','Pune','Nashik']),
-  Q('industry','mcq','Who improved the steam engine and patented it in 1781?','James Watt','James Watt improved the steam engine and patented his engine in 1781.',['James Hargreaves','John Kay','James Watt','Richard Arkwright']),
-  Q('industry','fill','The Spinning Jenny was invented by James ______.','Hargreaves','James Hargreaves invented the Spinning Jenny.'),
-  Q('industry','fill','The first cotton mill in Bombay was set up in the year _____.','1854','The first cotton mill in Bombay was set up in 1854.'),
-  Q('industry','fill','James Watt patented his improved steam engine in the year _____.','1781','James Watt patented his improved steam engine in 1781.'),
-  Q('industry','fill','The first spinning and weaving mill of Madras was established in _____.','1874','The first spinning and weaving mill of Madras was established in 1874.'),
-  Q('industry','fill','The Flying Shuttle was invented by John ______.','Kay','John Kay invented the Flying Shuttle.'),
-  Q('industry','fill','The first jute mill in Bengal was set up in the year _____.','1855','The first jute mill in Bengal was set up in 1855.'),
-  Q('industry','short','What is proto-industrialisation?',['before factory','before factories','rural','countryside'],'It refers to a phase of large-scale industrial production before factories, when merchants organised production in the countryside for international markets.'),
-  Q('industry','short','Who were jobbers and what role did they play?',['recruit','village','worker'],'Jobbers were old and trusted workers who were given money to recruit new workers from villages and help them settle in the city.'),
-  Q('industry','short','Why did some British industrialists prefer hand labour over machines?',['cheap','seasonal','handmade','design','abundant','manual'],'In Victorian Britain, labour was plentiful and cheap, machines were costly, and seasonal or bespoke trades needed hand labour and handmade goods.'),
-  Q('industry','match','Match the inventor with the invention.',null,'James Hargreaves—Spinning Jenny; James Watt—Steam engine improvement; John Kay—Flying Shuttle; Richard Arkwright—Cotton mill.',null,[['James Hargreaves','Spinning Jenny'],['James Watt','Steam engine improvement'],['John Kay','Flying Shuttle'],['Richard Arkwright','Cotton mill']]),
-  Q('industry','match','Match the term with its meaning.',null,'Gomastha—supervised weavers for the East India Company; Jobber—recruited workers from villages; Proto-industrialisation—production before factories; Guild—association of producers.',null,[['Gomastha','Supervised weavers for the Company'],['Jobber','Recruited workers from villages'],['Proto-industrialisation','Production before factories'],['Guild','Association of producers']]),
-
   /* ---------- PRINT ---------- */
   Q('print','mcq','Who wrote the Ninety Five Theses?','Martin Luther','Martin Luther wrote the Ninety Five Theses in 1517, criticising the practices of the Catholic Church.',['Menocchio','Johann Gutenberg','Martin Luther','Erasmus']),
   Q('print','mcq','Which Act of 1878 allowed the British government to censor vernacular newspapers?','Vernacular Press Act','The Vernacular Press Act of 1878 gave the government broad powers to censor Indian-language newspapers.',['Rowlatt Act','Vernacular Press Act','Inland Emigration Act','Act of Union']),
@@ -1050,21 +1027,6 @@ const tfFacts=[
   TF('global','The First World War was fought mainly in Europe between 1914 and 1918.','The First World War was fought mainly in Europe between 1939 and 1945.','The First World War was fought mainly in Europe between 1914 and 1918; the Second World War was fought between 1939 and 1945.'),
   TF('global','Between 1929 and 1934, wheat prices in India fell by about 50 per cent.','Between 1929 and 1934, wheat prices in India doubled.','During the Great Depression, wheat prices in India fell by about 50 per cent between 1929 and 1934, deepening peasants’ debts.'),
   TF('global','Many Indian workers migrated to Assam tea plantations, Ceylon and Burma.','Many Indian workers migrated to Europe to work in steel plants.','Indian migrants went to Assam tea plantations, Ceylon (Sri Lanka), Burma (Myanmar) and Malaya (Malaysia), as well as to plantations overseas.'),
-
-  /* ---------- INDUSTRY ---------- */
-  TF('industry','The Spinning Jenny was invented by James Hargreaves.','The Spinning Jenny was invented by James Watt.','James Hargreaves invented the Spinning Jenny in 1764; James Watt improved the steam engine.'),
-  TF('industry','Richard Arkwright created the cotton mill.','Richard Arkwright invented the Flying Shuttle.','Richard Arkwright created the cotton mill; John Kay invented the Flying Shuttle.'),
-  TF('industry','James Watt improved the steam engine and patented it in 1781.','James Watt invented the Spinning Jenny in 1781.','James Watt improved the steam engine and patented his new engine in 1781; James Hargreaves invented the Spinning Jenny.'),
-  TF('industry','The first cotton mill in Bombay was set up in 1854.','The first cotton mill in Bombay was set up in 1914.','The first cotton mill in Bombay was set up in 1854.'),
-  TF('industry','The first jute mill in Bengal was set up in 1855.','The first jute mill in Bengal was set up in 1875.','The first jute mill in Bengal was set up in 1855, a year after Bombay’s first cotton mill.'),
-  TF('industry','Proto-industrialisation refers to large-scale production before factories, carried out in the countryside.','Proto-industrialisation refers to production inside large factories using steam power.','Proto-industrialisation was a phase of large-scale production for international markets before factories, organised by merchants in the countryside.'),
-  TF('industry','Jobbers were old and trusted workers who recruited new workers from villages.','Jobbers were British officials who inspected cloth quality for the East India Company.','Jobbers were trusted workers given money to recruit new workers from villages; gomasthas were Company servants who supervised weavers.'),
-  TF('industry','Gomasthas were paid servants of the East India Company who supervised weavers.','Gomasthas were weavers who sold cloth directly in European markets.','Gomasthas were paid servants of the East India Company who supervised weavers, collected supplies and fixed prices.'),
-  TF('industry','Over 50 per cent of Bombay cotton mill workers in the early 1900s came from the nearby district of Ratnagiri.','Most Bombay cotton mill workers in the early 1900s came from England.','Over 50 per cent of workers in Bombay cotton mills in 1900 came from the nearby district of Ratnagiri.'),
-  TF('industry','During the American Civil War, raw cotton exports from India to Britain increased.','During the American Civil War, Indian weavers received plenty of raw cotton at cheap prices.','When the American Civil War cut off cotton supplies from the US, Britain turned to India; raw cotton exports rose, prices climbed and Indian weavers suffered.'),
-  TF('industry','Merchants moved to the countryside and supplied money to peasants and artisans to produce for international markets.','Proto-industrial production was controlled by trade guilds in large factory towns.','Before factories, merchants moved to the countryside, supplied money to peasants and artisans, and persuaded them to produce for international markets.'),
-  TF('industry','The first spinning and weaving mill of Madras was established in 1874.','The first spinning and weaving mill of Madras was established in 1854.','The first spinning and weaving mill of Madras was established in 1874.'),
-  TF('industry','In Victorian Britain, there was no shortage of human labour.','In Victorian Britain, industrialists faced such a severe shortage of workers that they replaced all hand labour with machines.','In Victorian Britain there was no shortage of labour; poor peasants and vagrants moved to towns looking for work, so many industrialists preferred cheap hand labour to costly machines.'),
 
   /* ---------- PRINT ---------- */
   TF('print','The earliest kind of print technology was developed in China, Japan and Korea.','The earliest kind of print technology was developed in Germany, France and Britain.','The earliest kind of print technology — hand printing from woodblocks — was developed in China, Japan and Korea.'),
@@ -1215,7 +1177,7 @@ function renderModes(){
   const head=$('arenaHead'); setEra(head,chosen);
   $('arenaIcon').innerHTML=icon(ch.icon,29);
   $('arenaTitle').textContent=chosen==='all'?'All History chapters':ch.name;
-  $('arenaDesc').textContent=chosen==='all'?'A full-book mixed challenge pulling from all five chapters.':ch.desc;
+  $('arenaDesc').textContent=chosen==='all'?'A mixed challenge pulling questions from every chapter.':ch.desc;
   const totalAvail=countQuestions(chosen,bank)+countQuestions(chosen,tfFacts);
   $('arenaNote').textContent=`${totalAvail} questions available`;
   const grid=$('modeGrid');
