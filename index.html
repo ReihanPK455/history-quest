@@ -365,6 +365,13 @@ body[data-screen="quiz"] .profile-btn{display:none}
 .lb-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
 .lb-head h3{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:8px 0 0}
 .lb-head p{color:var(--muted);font-size:.86rem;margin:6px 0 0}
+.lb-kicker-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lb-live{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);white-space:nowrap;transition:color .25s,border-color .25s,background .25s}
+.lb-live i{width:6px;height:6px;border-radius:50%;background:var(--faint);flex:none;transition:background .25s,box-shadow .25s}
+.lb-live.on{color:#9af0d2;border-color:rgba(95,227,164,.32);background:rgba(95,227,164,.075)}
+.lb-live.on i{background:var(--green);box-shadow:0 0 0 4px rgba(95,227,164,.16);animation:pulse 2.2s ease-out infinite}
+.lb-live.off{color:#ffc0b8;border-color:rgba(255,139,118,.3);background:rgba(255,139,118,.07)}
+.lb-live.off i{background:var(--coral)}
 .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;margin-bottom:12px}
 .podium-card{position:relative;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.035);padding:18px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
 .podium-card.first{order:2;padding-top:26px;background:linear-gradient(165deg,rgba(244,198,106,.18),rgba(255,255,255,.025));border-color:rgba(244,198,106,.4);box-shadow:0 20px 44px -24px rgba(244,198,106,.35)}
@@ -743,9 +750,12 @@ body.gate-open{overflow:hidden}
         <div class="lb-shell">
           <div class="lb-head">
             <div>
-              <span class="kicker">Hall of fame</span>
+              <div class="lb-kicker-row">
+                <span class="kicker">Hall of fame</span>
+                <span class="lb-live" id="lbLive"><i aria-hidden="true"></i><span id="lbLiveText">Connecting…</span></span>
+              </div>
               <h3 id="lbTitle">The leaderboard</h3>
-              <p>Every completed quest adds its points to your name. Top three claim the podium.</p>
+              <p>Everyone playing shares this board. Finish a quest to bank points for your name — the top three claim the podium.</p>
             </div>
             <button class="btn-quiet" type="button" id="changePlayerBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-user"></use></svg>Change player</button>
           </div>
@@ -850,7 +860,7 @@ body.gate-open{overflow:hidden}
 <footer class="site-footer">
   <div class="shell footer-inner">
     <span><b>History Quest</b> · CBSE Class 10 History</span>
-    <span>Names and scores are saved on this device only · Made for curious minds</span>
+    <span>Names and scores sync to the shared leaderboard · Made for curious minds</span>
   </div>
 </footer>
 
@@ -863,7 +873,7 @@ body.gate-open{overflow:hidden}
     <div class="gate-seal" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-compass"></use></svg></div>
     <span class="kicker">Your archive pass</span>
     <h2 id="gateTitle">Every legend needs a name.</h2>
-    <p id="gateCopy">Enter your name to join the leaderboard, save your points and begin your History Quest.</p>
+    <p id="gateCopy">Enter your name to join the shared leaderboard, save your points and begin your History Quest.</p>
     <form class="gate-form" id="nameForm" novalidate>
       <label for="playerName">Your name</label>
       <div class="gate-field">
@@ -874,7 +884,7 @@ body.gate-open{overflow:hidden}
       <button class="btn btn-primary gate-submit" type="submit" id="gateSubmit">Enter the archive <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
       <div style="text-align:center"><button class="gate-cancel hidden" type="button" id="gateCancel">Cancel</button></div>
     </form>
-    <p class="gate-note">Your name and scores stay on this device — no sign-up, no email.</p>
+    <p class="gate-note">Your name and scores sync to the shared leaderboard — no sign-up, no email.</p>
   </div>
 </div>
 
@@ -1051,6 +1061,12 @@ let playerName='', scores=[], roster=[], lastTfPattern=null, confettiRaf=0, last
 let toastTimer=0;
 let NAME_CHAR_RE; try{NAME_CHAR_RE=new RegExp('[\\p{L}\\p{N}]','u');}catch(e){NAME_CHAR_RE=/[A-Za-z0-9]/;}
 
+/* Shared leaderboard (Supabase). The publishable key is safe to ship in the browser —
+   row-level security only lets visitors read and add players/runs. */
+const CLOUD={url:'https://whehbzgxrrrcajudenff.supabase.co',key:'sb_publishable_Qh2r0OCduYSafyTarvgELA_f2TSf3SJ'};
+const cloud={roster:[],scores:[],online:false,lastError:'',lastSync:0,timer:0};
+let cloudBusy=null, cloudAgain=false;
+
 const store={
   get(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}catch(e){return fallback;}},
   set(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}}
@@ -1059,7 +1075,7 @@ function loadScores(){
   const raw=store.get('hq_scores_v1',[]);
   if(!Array.isArray(raw)) return [];
   return raw.filter(s=>s&&typeof s.n==='string'&&typeof s.pts==='number'&&typeof s.correct==='number'&&typeof s.total==='number'&&s.total>0).map(s=>({
-    id:String(s.id||''), n:s.n, ch:s.ch||'all', mode:s.mode||'all', pts:Math.max(0,Math.round(s.pts)), correct:Math.max(0,Math.round(s.correct)), total:Math.max(1,Math.round(s.total)), ts:Number(s.ts)||0
+    id:String(s.id||('local-'+(Number(s.ts)||0)+'-'+(Math.round(s.pts)||0)+'-'+nameKey(s.n))), n:s.n, ch:s.ch||'all', mode:s.mode||'all', pts:Math.max(0,Math.round(s.pts)), correct:Math.max(0,Math.round(s.correct)), total:Math.max(1,Math.round(s.total)), ts:Number(s.ts)||0
   }));
 }
 function loadRoster(){
@@ -1212,6 +1228,7 @@ function showHome(scrollTarget){
   hideNotice();
   showScreen('home','home');
   renderLeaderboard();
+  cloudRefresh();
   if(scrollTarget===true) scrollToEl($('chapters'));
   else if(typeof scrollTarget==='string') scrollToEl($(scrollTarget));
 }
@@ -1219,13 +1236,165 @@ function startQuickQuest(){
   if(!playerName){openGate('first');return;}
   chosen='all'; start('all');
 }
+/* ================= SHARED CLOUD LEADERBOARD ================= */
+function cloudHeaders(extra){return Object.assign({apikey:CLOUD.key,Authorization:'Bearer '+CLOUD.key,'Content-Type':'application/json'},extra||{});}
+async function cloudFetch(path,opts){
+  opts=opts||{};
+  const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),12000):0;
+  try{
+    return await fetch(CLOUD.url+'/rest/v1/'+path,{
+      method:opts.method||'GET',
+      headers:cloudHeaders(opts.prefer?{Prefer:opts.prefer}:null),
+      body:opts.body,
+      cache:'no-store',
+      signal:ctrl?ctrl.signal:undefined
+    });
+  } finally { if(timer) clearTimeout(timer); }
+}
+function isoDate(ts){const n=Number(ts);const d=n>0?new Date(n):new Date();return isNaN(d.getTime())?new Date().toISOString():d.toISOString();}
+function allScores(){
+  const seen=new Set(); const out=[];
+  cloud.scores.forEach(s=>{if(!seen.has(s.id)){seen.add(s.id);out.push(s);}});
+  scores.forEach(s=>{if(!s.id||!seen.has(s.id))out.push(s);});
+  return out;
+}
+function allRoster(){
+  const map=new Map();
+  cloud.roster.forEach(p=>{const k=nameKey(p.n);if(k)map.set(k,{n:p.n,ts:p.ts||0});});
+  roster.forEach(p=>{const k=nameKey(p.n);if(k)map.set(k,{n:p.n,ts:p.ts||0});});
+  return [...map.values()];
+}
+function renderCloudStatus(){
+  const el=$('lbLive'), txt=$('lbLiveText'); if(!el||!txt) return;
+  el.classList.toggle('on',!!cloud.online);
+  el.classList.toggle('off',!cloud.online&&!!cloud.lastError);
+  txt.textContent=cloud.online?'Shared · live':(cloud.lastError?'Offline · showing saved scores':'Connecting…');
+  el.title=cloud.online?'Scores are synced with the shared cloud leaderboard':(cloud.lastError?'Cloud unreachable — scores are saved on this device and will sync when back online':'Reaching the shared leaderboard…');
+}
+function cloudRefresh(){
+  if(cloudBusy){cloudAgain=true;return cloudBusy;}
+  cloudBusy=(async()=>{
+    try{
+      do{
+        cloudAgain=false;
+        try{
+          const [pr,rr]=await Promise.all([
+            cloudFetch('players?select=name_key,name,created_at&order=created_at.asc&limit=2000').then(r=>{if(!r.ok)throw new Error('players '+r.status);return r.json();}),
+            cloudFetch('runs?select=id,client_id,name_key,name,chapter,mode,points,correct,total,created_at&order=created_at.asc&limit=5000').then(r=>{if(!r.ok)throw new Error('runs '+r.status);return r.json();})
+          ]);
+          cloud.roster=(Array.isArray(pr)?pr:[]).map(p=>({n:String(p.name||''),ts:Date.parse(p.created_at)||0})).filter(p=>p.n);
+          cloud.scores=(Array.isArray(rr)?rr:[]).map(r=>({
+            id:String(r.client_id||('db-'+r.id)), n:String(r.name||''), ch:r.chapter||'all', mode:r.mode||'all',
+            pts:Math.max(0,Math.round(Number(r.points)||0)), correct:Math.max(0,Math.round(Number(r.correct)||0)),
+            total:Math.max(1,Math.round(Number(r.total)||1)), ts:Date.parse(r.created_at)||0
+          })).filter(s=>s.n);
+          cloud.online=true; cloud.lastError=''; cloud.lastSync=Date.now();
+        }catch(e){
+          cloud.online=false; cloud.lastError=String((e&&e.message)||e||'offline');
+        }
+      }while(cloudAgain&&cloud.online);
+    } finally {
+      cloudBusy=null;
+      afterCloudChange();
+    }
+  })();
+  return cloudBusy;
+}
+function afterCloudChange(){
+  renderLeaderboard();
+  const res=$('result');
+  if(res&&!res.hidden){
+    refreshResultCloudInfo();
+    if(cloud.online&&lastRunInfo&&cloud.scores.some(s=>s.id===lastRunInfo.entry.id)) setResultFoot('shared');
+  }
+}
+function refreshResultCloudInfo(){
+  if(!lastRunInfo) return;
+  const board=getLeaderboard(); const mine=board.find(e=>e.key===nameKey(lastRunInfo.entry?lastRunInfo.entry.n:playerName));
+  if(!mine) return;
+  lastRunInfo.rank=mine.rank; lastRunInfo.boardSize=board.length; lastRunInfo.playerTotal=mine.pts;
+  const host=$('resultTags');
+  if(host){
+    const rankTag=host.querySelector('[data-rank-tag]');
+    if(rankTag) rankTag.innerHTML=icon('trophy',14)+`#${mine.rank} of ${board.length} on the leaderboard`;
+    const totalTag=host.querySelector('[data-total-tag]');
+    if(totalTag) totalTag.innerHTML=icon('star',14)+`${mine.pts} total pts`;
+  }
+  const sr=$('statRank'); if(sr) sr.innerHTML=`#${mine.rank} <small>of ${board.length}</small>`;
+}
+async function cloudPushPlayers(players){
+  const rows=(players||[]).map(p=>({name_key:nameKey(p.n),name:p.n,created_at:isoDate(p.ts)})).filter(p=>p.name_key);
+  if(!rows.length) return true;
+  try{
+    const res=await cloudFetch('players?on_conflict=name_key',{method:'POST',prefer:'resolution=ignore-duplicates,return=minimal',body:JSON.stringify(rows)});
+    return res.ok;
+  }catch(e){return false;}
+}
+async function cloudPushRuns(entries){
+  const rows=(entries||[]).map(s=>({client_id:s.id,name_key:nameKey(s.n),name:s.n,chapter:s.ch||'all',mode:s.mode||'all',points:Math.max(0,Math.round(s.pts)),correct:Math.max(0,Math.round(s.correct)),total:Math.max(1,Math.round(s.total)),created_at:isoDate(s.ts)})).filter(r=>r.client_id&&r.name_key);
+  if(!rows.length) return true;
+  try{
+    const res=await cloudFetch('runs?on_conflict=client_id',{method:'POST',prefer:'resolution=ignore-duplicates,return=minimal',body:JSON.stringify(rows)});
+    return res.ok;
+  }catch(e){return false;}
+}
+async function cloudSyncLocal(){
+  const pOk=await cloudPushPlayers(roster);
+  const rOk=await cloudPushRuns(scores);
+  await cloudRefresh();
+  return pOk&&rOk;
+}
+function cloudRegister(name){
+  const key=nameKey(name); if(!key) return;
+  const local=roster.find(p=>nameKey(p.n)===key); const ts=local?local.ts:Date.now();
+  const cached=cloud.roster.find(p=>nameKey(p.n)===key);
+  if(cached) cached.n=name; else cloud.roster.push({n:name,ts});
+  cloudPushPlayers([{n:name,ts}]).then(ok=>{
+    if(ok){cloud.online=true;cloud.lastError='';cloudRefresh();}
+    else renderCloudStatus();
+  }).catch(()=>{});
+}
+async function cloudSaveRun(entry){
+  let ok=false;
+  try{
+    const local=roster.find(p=>nameKey(p.n)===nameKey(entry.n));
+    const pOk=await cloudPushPlayers([{n:entry.n,ts:local?local.ts:entry.ts}]);
+    const rOk=await cloudPushRuns([entry]);
+    ok=pOk&&rOk;
+    if(rOk&&!cloud.scores.some(s=>s.id===entry.id)) cloud.scores.push({id:entry.id,n:entry.n,ch:entry.ch,mode:entry.mode,pts:entry.pts,correct:entry.correct,total:entry.total,ts:entry.ts});
+    if(ok){cloud.online=true;cloud.lastError='';}
+  }catch(e){ok=false;}
+  if(ok) await cloudRefresh(); else renderCloudStatus();
+  if(lastRunInfo&&lastRunInfo.entry===entry&&!$('result').hidden) setResultFoot(ok?'shared':'pending');
+  return ok;
+}
+function setResultFoot(state){
+  const el=$('resultFoot'); if(!el) return;
+  const msg=state==='shared'?`Live on the shared leaderboard as <b>${esc(playerName)}</b>.`
+    :state==='pending'?`Saved on this device as <b>${esc(playerName)}</b> — waiting for the shared leaderboard.`
+    :`Saved as <b>${esc(playerName)}</b>.`;
+  el.innerHTML=`${icon('user',15)}<span>${msg}</span>`;
+}
+function cloudInit(){
+  if(typeof fetch!=='function'){cloud.lastError='unsupported';renderCloudStatus();return;}
+  if(navigator.onLine===false){cloud.lastError='offline';renderCloudStatus();}
+  else cloudRefresh().then(cloudSyncLocal).catch(()=>{});
+  if(!cloud.timer) cloud.timer=setInterval(()=>{
+    if(document.hidden) return;
+    const scr=document.body.dataset.screen;
+    if(scr==='home'||scr==='result') cloudSyncLocal().catch(()=>{});
+  },20000);
+}
+
 /* ================= PLAYER & LEADERBOARD ================= */
-function registerPlayer(name){
+function registerPlayer(name,pushCloud){
   const key=nameKey(name); if(!key) return;
   const existing=roster.find(p=>nameKey(p.n)===key);
   if(existing) existing.n=name;
   else roster.push({n:name,ts:Date.now()});
   store.set('hq_roster_v1',roster);
+  if(pushCloud!==false) cloudRegister(name);
 }
 function updatePlayerUI(){
   const display=playerName||'Guest';
@@ -1243,8 +1412,8 @@ function getLeaderboard(){
     else{e.name=name;if(ts&&(!e.created||ts<e.created))e.created=ts;}
     return e;
   }
-  roster.forEach(p=>{const e=ensure(p.n,p.ts);if(e&&p.ts)e.created=e.created?Math.min(e.created,p.ts):p.ts;});
-  scores.forEach(s=>{
+  allRoster().forEach(p=>{const e=ensure(p.n,p.ts);if(e&&p.ts)e.created=e.created?Math.min(e.created,p.ts):p.ts;});
+  allScores().forEach(s=>{
     const e=ensure(s.n,s.ts); if(!e) return;
     e.pts+=s.pts; e.quests++; e.correct+=s.correct; e.total+=s.total; e.last=Math.max(e.last,s.ts||0);
   });
@@ -1255,6 +1424,7 @@ function getLeaderboard(){
 }
 function renderLeaderboard(){
   const host=$('lbContent'); if(!host) return;
+  renderCloudStatus();
   const board=getLeaderboard(); const meKey=nameKey(playerName);
   if(!board.length){
     host.innerHTML=`<div class="lb-empty">
@@ -1289,12 +1459,12 @@ function renderLeaderboard(){
   host.innerHTML=`<div class="podium${podiumCls}" aria-label="Top three players">${podium}</div><div class="lb-list">${rows}</div>`;
 }
 function focusChapters(){
-  showScreen('home','home'); renderLeaderboard(); scrollToEl($('chapters'));
+  showScreen('home','home'); renderLeaderboard(); cloudRefresh(); scrollToEl($('chapters'));
 }
 function goLeaderboard(){
   if(document.body.dataset.screen==='quiz'){toast('Finish your quest to check the leaderboard.');return;}
   if(!$('nameGate').hidden) return;
-  showScreen('home','home'); renderLeaderboard();
+  showScreen('home','home'); renderLeaderboard(); cloudRefresh();
   setTimeout(()=>scrollToEl($('leaderboardSec')),50);
 }
 
@@ -1303,7 +1473,7 @@ function openGate(mode){
   gateMode=mode||'first'; gateReturnFocus=document.activeElement;
   const first=gateMode==='first';
   $('gateTitle').textContent=first?'Every legend needs a name.':'Who’s taking over the quest?';
-  $('gateCopy').textContent=first?'Enter your name to join the leaderboard, save your points and begin your History Quest.':'Switch players to keep separate scores on the leaderboard. The current player’s points are safe.';
+  $('gateCopy').textContent=first?'Enter your name to join the shared leaderboard, save your points and begin your History Quest.':'Switch players to keep separate scores on the shared leaderboard. The current player’s points are safe.';
   $('gateSubmit').innerHTML=(first?'Enter the archive':'Save player')+' '+icon('arrow-right',17);
   $('gateCancel').classList.toggle('hidden',first);
   $('gateError').textContent='';
@@ -1327,6 +1497,7 @@ function submitGate(){
   updatePlayerUI(); renderLeaderboard();
   closeGate(true);
   toast(wasFirst?`Welcome, ${playerName}! Your legend starts now.`:`Now playing as ${playerName}.`);
+  cloudRefresh();
 }
 /* ================= TRUE/FALSE RANDOM ENGINE ================= */
 function randomTfPattern(tCount,fCount,previous){
@@ -1421,7 +1592,7 @@ function start(mode){
   if(!list.length){toast('No questions are available for this round.');return;}
   idx=0;points=0;correct=0;answered=false;current=null;runLog=[];lastRunInfo=null;
   const meKey=nameKey(playerName);
-  const prevRuns=scores.filter(s=>nameKey(s.n)===meKey&&s.ch===chosen&&s.mode===mode);
+  const prevRuns=allScores().filter(s=>nameKey(s.n)===meKey&&s.ch===chosen&&s.mode===mode);
   runBaseline={prevBest:prevRuns.reduce((m,s)=>Math.max(m,Math.round(s.correct/s.total*100)),0),prevAttempts:prevRuns.length};
   stopConfetti(); hideNotice(); updateScoreDisplay(false);
   showScreen('quiz','quiz');
@@ -1607,10 +1778,12 @@ function recordScore(){
   const entry={id:Date.now().toString(36)+'-'+randInt(1e6).toString(36),n:playerName,ch:chosen,mode:currentMode,pts:points,correct,total:list.length,ts:Date.now()};
   scores.push(entry);
   const saved=store.set('hq_scores_v1',scores);
-  registerPlayer(playerName);
+  registerPlayer(playerName,false);
   const board=getLeaderboard(); const mine=board.find(e=>e.key===nameKey(playerName));
   const pct=Math.round((correct/list.length)*100);
-  return {entry,pct,prevBest:runBaseline.prevBest,isBest:pct>runBaseline.prevBest,rank:mine?mine.rank:null,playerTotal:mine?mine.pts:points,boardSize:board.length,saved};
+  const info={entry,pct,prevBest:runBaseline.prevBest,isBest:pct>runBaseline.prevBest,rank:mine?mine.rank:null,playerTotal:mine?mine.pts:points,boardSize:board.length,saved};
+  cloudSaveRun(entry);
+  return info;
 }
 function finishQuiz(){
   if(!list.length||!runLog.length) return;
@@ -1629,9 +1802,9 @@ function finishQuiz(){
   $('resultSub').textContent=points>0
     ?`${correct} of ${list.length} correct. ${points} points just landed on ${playerName}’s leaderboard total.`
     :`${correct} of ${list.length} correct. No points this round — shake it off and try again.`;
-  let tags=`<span class="result-tag">${icon('trophy',14)}#${info.rank} of ${info.boardSize} on the leaderboard</span>`;
+  let tags=`<span class="result-tag" data-rank-tag>${icon('trophy',14)}#${info.rank} of ${info.boardSize} on the leaderboard</span>`;
   if(info.isBest) tags+=`<span class="result-tag best">${icon('sparkles',14)}New personal best</span>`;
-  tags+=`<span class="result-tag">${icon('star',14)}${info.playerTotal} total pts</span>`;
+  tags+=`<span class="result-tag" data-total-tag>${icon('star',14)}${info.playerTotal} total pts</span>`;
   $('resultTags').innerHTML=tags;
   $('statCorrect').innerHTML=`${correct} <small>/ ${list.length}</small>`;
   $('statPoints').innerHTML=`${points} <small>pts</small>`;
@@ -1654,7 +1827,7 @@ function finishQuiz(){
   } else {
     box.classList.add('hidden'); $('reviewList').innerHTML='';
   }
-  $('resultFoot').innerHTML=`${icon('user',15)}<span>${info.saved?`Saved to the local leaderboard as <b>${esc(playerName)}</b>.`:'Storage is blocked in this browser, so this score will only last for this session.'}</span>`;
+  $('resultFoot').innerHTML=`${icon('user',15)}<span>${info.saved?`Saved as <b>${esc(playerName)}</b> — syncing to the shared leaderboard…`:`Sending your score to the shared leaderboard as <b>${esc(playerName)}</b>…`}</span>`;
   stopConfetti();
   showScreen('result','result');
   renderLeaderboard();
@@ -1815,6 +1988,10 @@ function init(){
   bindEvents();
   document.body.dataset.screen='home';
   if(!playerName) openGate('first');
+  cloudInit();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) cloudRefresh();});
+  window.addEventListener('online',()=>{cloudSyncLocal();});
+  window.addEventListener('offline',()=>{cloud.online=false;cloud.lastError='offline';renderCloudStatus();});
 }
 init();
 </script>
